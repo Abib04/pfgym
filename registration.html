@@ -321,16 +321,40 @@
                     <!-- Personal Information -->
                     <div class="form-section">
                         <h2 class="form-section-title">Informasi Pribadi</h2>
+
+                        <!-- Row 1: Sapaan -->
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Sapaan</label>
+                                <select class="form-select" id="salutation">
+                                    <option value="">Tanpa Sapaan</option>
+                                    <option value="Pak">Pak</option>
+                                    <option value="Bu">Bu</option>
+                                    <option value="Mas">Mas</option>
+                                    <option value="Mbak">Mbak</option>
+                                    <option value="Kak">Kak</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Sapaan (jika belum ada di List)</label>
+                                <input type="text" class="form-input" id="customSalutation"
+                                    placeholder="Contoh: Prof, Dokter">
+                            </div>
+                        </div>
+
+                        <!-- Row 2: Names -->
                         <div class="form-grid">
                             <div class="form-group">
                                 <label class="form-label">Nama Lengkap *</label>
                                 <input type="text" class="form-input" id="fullName" required>
                             </div>
                             <div class="form-group">
-                                <label class="form-label">Email</label>
-                                <input type="email" class="form-input" id="email">
+                                <label class="form-label">Nama Panggilan *</label>
+                                <input type="text" class="form-input" id="nickname" required>
                             </div>
                         </div>
+
+                        <!-- Row 3: DOB, Gender, Religion -->
                         <div class="form-grid-3">
                             <div class="form-group">
                                 <label class="form-label">Tanggal Lahir</label>
@@ -355,9 +379,17 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="form-group form-group-full">
-                            <label class="form-label">Alamat</label>
-                            <textarea class="form-textarea" id="address" rows="2"></textarea>
+
+                        <!-- Row 4: Occupation & Address -->
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Pekerjaan</label>
+                                <input type="text" class="form-input" id="occupation">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Alamat</label>
+                                <textarea class="form-textarea" id="address" rows="1"></textarea>
+                            </div>
                         </div>
                     </div>
 
@@ -441,13 +473,16 @@
 
             const memberData = {
                 memberCode: generateMemberCode(),
+                salutation: document.getElementById('salutation').value,
+                customSalutation: document.getElementById('customSalutation').value,
+                nickname: document.getElementById('nickname').value,
                 fullName: document.getElementById('fullName').value,
-                email: document.getElementById('email').value,
                 phone: document.getElementById('phone').value,
                 whatsappNumber: document.getElementById('whatsappNumber').value,
                 dateOfBirth: document.getElementById('dateOfBirth').value || null,
                 gender: document.getElementById('gender').value,
                 religion: document.getElementById('religion').value,
+                occupation: document.getElementById('occupation').value,
                 address: document.getElementById('address').value,
                 emergencyContactName: document.getElementById('emergencyContactName').value,
                 emergencyContactPhone: document.getElementById('emergencyContactPhone').value,

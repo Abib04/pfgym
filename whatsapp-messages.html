@@ -372,7 +372,7 @@
     <div id="sendMessageModal" class="modal-overlay hidden" onclick="if(event.target === this) hideSendMessageModal()">
         <div class="modal">
             <div class="modal-header">
-                <h2 class="modal-title">✉️ Send WhatsApp Message</h2>
+                <h2 class="modal-title">✉️ Kirim Pesan Pribadi</h2>
                 <button class="modal-close" onclick="hideSendMessageModal()">&times;</button>
             </div>
             <form onsubmit="sendSingleMessage(event)">
@@ -416,30 +416,120 @@
     <div id="bulkMessageModal" class="modal-overlay hidden" onclick="if(event.target === this) hideBulkMessageModal()">
         <div class="modal">
             <div class="modal-header">
-                <h2 class="modal-title">📤 Send Bulk Messages</h2>
+                <h2 class="modal-title">📤 Kirim Pesan Siaran</h2>
                 <button class="modal-close" onclick="hideBulkMessageModal()">&times;</button>
             </div>
             <form onsubmit="sendBulkMessages(event)">
                 <div class="modal-body">
                     <div class="form-group">
-                        <label class="form-label">Filter Members</label>
-                        <select class="form-select" id="bulkFilter" onchange="updateBulkPreview()">
-                            <option value="all">All Active Members</option>
-                            <option value="islam">Muslim Members</option>
-                            <option value="christian">Christian Members</option>
-                            <option value="hindu">Hindu Members</option>
-                            <option value="buddha">Buddha Members</option>
-                            <option value="expiring">Expiring Memberships (30 days)</option>
-                        </select>
+                        <label class="form-label">Filter Member</label>
+
+                        <!-- Row 1: Religion, Gender, Type -->
+                        <div
+                            style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1rem;">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label" style="font-size: 0.75rem;">Agama</label>
+                                <select class="form-select" id="filterReligion" onchange="updateBulkPreview()">
+                                    <option value="all">Semua</option>
+                                    <option value="islam">Islam</option>
+                                    <option value="kristen">Kristen</option>
+                                    <option value="katholik">Katholik</option>
+                                    <option value="hindu">Hindu</option>
+                                    <option value="budha">Budha</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label" style="font-size: 0.75rem;">Jenis Kelamin</label>
+                                <select class="form-select" id="filterGender" onchange="updateBulkPreview()">
+                                    <option value="all">Semua</option>
+                                    <option value="male">Laki-laki</option>
+                                    <option value="female">Perempuan</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label" style="font-size: 0.75rem;">TIPE</label>
+                                <select class="form-select" id="filterType" onchange="updateBulkPreview()">
+                                    <option value="all">Semua</option>
+                                    <option value="condongcatur">PFgym condongcatur</option>
+                                    <option value="kasihan">PFgym Kasihan</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Row 2: Location (Prov/Kab/Kec) -->
+                        <div
+                            style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1rem;">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label" style="font-size: 0.75rem;">Provinsi</label>
+                                <input type="text" class="form-input" id="filterProvince" placeholder="Provinsi"
+                                    onchange="updateBulkPreview()">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label" style="font-size: 0.75rem;">Kabupaten</label>
+                                <input type="text" class="form-input" id="filterRegency" placeholder="Kabupaten"
+                                    onchange="updateBulkPreview()">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label" style="font-size: 0.75rem;">Kecamatan</label>
+                                <input type="text" class="form-input" id="filterDistrict" placeholder="Kecamatan"
+                                    onchange="updateBulkPreview()">
+                            </div>
+                        </div>
+
+                        <!-- Row 3: Age & Data Range -->
+                        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 1rem;">
+                            <div class="form-group">
+                                <label class="form-label" style="font-size: 0.75rem;">Usia</label>
+                                <div style="display: flex; gap: 0.5rem;">
+                                    <input type="number" class="form-input" id="filterAgeStart" placeholder="Mulai"
+                                        onchange="updateBulkPreview()">
+                                    <input type="number" class="form-input" id="filterAgeEnd" placeholder="Sampai"
+                                        onchange="updateBulkPreview()">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" style="font-size: 0.75rem;">Range Pengiriman (Berdasarkan Data
+                                    Terfilter)</label>
+                                <div style="display: flex; gap: 0.5rem;">
+                                    <input type="number" class="form-input" id="sendRangeStart"
+                                        placeholder="Mulai Data Ke (Abaikan untuk semua)"
+                                        onchange="updateBulkPreview()">
+                                    <input type="number" class="form-input" id="sendRangeEnd"
+                                        placeholder="Sampai Data Ke (Abaikan untuk semua)"
+                                        onchange="updateBulkPreview()">
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     <div class="alert alert-info">
                         <strong>Recipients:</strong> <span id="recipientCount">0</span> members
                     </div>
+
                     <div class="form-group">
-                        <label class="form-label">Message</label>
-                        <textarea class="form-textarea" id="bulkMessage" rows="6"
-                            placeholder="Type your message here..." required></textarea>
-                        <small class="text-secondary">Use {name} for member name placeholder</small>
+                        <label class="form-label">Isi Pesan Pertama</label>
+                        <textarea class="form-textarea" id="bulkMessage" rows="4"
+                            placeholder="Ketik pesan pertama di sini..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Isi Pesan Kedua (Kosongkan jika tidak ada pesan kedua)</label>
+                        <textarea class="form-textarea" id="bulkMessageSecondary" rows="4"
+                            placeholder="Ketik pesan kedua di sini..."></textarea>
+                    </div>
+
+                    <div class="tag-guide" style="font-size: 0.8125rem; color: #64748b; line-height: 1.6;">
+                        <p style="margin: 0.5rem 0;"><strong style="color: #ef4444;">[sapaan]</strong> : Akan Diganti
+                            dengan Pak / Bu / Mas / Mbak dll</p>
+                        <p style="margin: 0.5rem 0;"><strong style="color: #ef4444;">[panggilan]</strong> : Akan Diganti
+                            dengan Nama Panggilan</p>
+                        <p style="margin: 0.5rem 0;"><strong style="color: #ef4444;">[nama]</strong> : Akan Diganti
+                            dengan Nama Lengkap</p>
+                        <p style="margin: 0.5rem 0;"><strong style="color: #ef4444;">[pekerjaan]</strong> : Akan Diganti
+                            dengan Pekerjaan</p>
+                        <p style="margin: 0.5rem 0;"><strong style="color: #ef4444;">[info1], [info2] ...
+                                [info5]</strong> : Akan diganti dengan data INFO1, INFO2 ... INFO5</p>
+                        <p style="margin: 0.5rem 0;"><strong style="color: #ef4444;">*pesan*</strong> : Pesan diapit
+                            Tanda Bintang membuat Pesan Lebih <strong style="color: #1e293b;">TEBAL</strong></p>
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -592,47 +682,164 @@
             }
         }
 
+        function updateBulkPreview() {
+            const members = filterMembersForBulk();
+            document.getElementById('recipientCount').textContent = members.length;
+        }
+
+        function filterMembersForBulk() {
+            const allMembers = storage.getAll('members').filter(m => m.status === 'active');
+
+            // Get Filter Values
+            const religion = document.getElementById('filterReligion').value;
+            const gender = document.getElementById('filterGender').value;
+            const type = document.getElementById('filterType').value;
+            const ageStart = parseInt(document.getElementById('filterAgeStart').value) || 0;
+            const ageEnd = parseInt(document.getElementById('filterAgeEnd').value) || 999;
+            const province = document.getElementById('filterProvince').value.toLowerCase();
+            const regency = document.getElementById('filterRegency').value.toLowerCase();
+            const district = document.getElementById('filterDistrict').value.toLowerCase();
+
+            let filtered = allMembers.filter(m => {
+                // 1. Religion Filter
+                if (religion !== 'all' && m.religion !== religion) return false;
+
+                // 2. Gender Filter
+                if (gender !== 'all' && m.gender !== gender) return false;
+
+                // 3. Type/Branch Filter
+                if (type !== 'all') {
+                    const searchText = (m.address + ' ' + (m.notes || '')).toLowerCase();
+                    if (!searchText.includes(type)) return false;
+                }
+
+                // 4. Age Filter
+                const age = calculateAge(m.dateOfBirth);
+                if (age < ageStart || age > ageEnd) return false;
+
+                // 5. Location Filter (Search in Address)
+                if (province && !m.address.toLowerCase().includes(province)) return false;
+                if (regency && !m.address.toLowerCase().includes(regency)) return false;
+                if (district && !m.address.toLowerCase().includes(district)) return false;
+
+                return true;
+            });
+
+            // Range Filter (Mulai Data Ke - Sampai Data Ke)
+            const rangeStart = parseInt(document.getElementById('sendRangeStart').value);
+            const rangeEnd = parseInt(document.getElementById('sendRangeEnd').value);
+
+            if (!isNaN(rangeStart) || !isNaN(rangeEnd)) {
+                const start = isNaN(rangeStart) ? 0 : Math.max(0, rangeStart - 1);
+                const end = isNaN(rangeEnd) ? filtered.length : Math.max(start, rangeEnd);
+                filtered = filtered.slice(start, end);
+            }
+
+            return filtered;
+        }
+
+        function calculateAge(dobStr) {
+            if (!dobStr) return 0;
+            const dob = new Date(dobStr);
+            const diff_ms = Date.now() - dob.getTime();
+            const age_dt = new Date(diff_ms);
+            return Math.abs(age_dt.getUTCFullYear() - 1970);
+        }
+
+        function processTags(template, member) {
+            if (!template) return '';
+
+            const settings = storage.getAllData().settings;
+
+            // Basic Tags
+            let sapaan = '';
+            if (member.gender === 'male') sapaan = 'Mas/Pak';
+            else if (member.gender === 'female') sapaan = 'Mbak/Bu';
+            else sapaan = 'Kak';
+
+            const tags = {
+                '[sapaan]': sapaan,
+                '[nama]': member.fullName,
+                '[panggilan]': member.fullName.split(' ')[0],
+                '[pekerjaan]': member.occupation || '-',
+                '[info1]': member.info1 || '-',
+                '[info2]': member.info2 || '-',
+                '[info3]': member.info3 || '-',
+                '[info4]': member.info4 || '-',
+                '[info5]': member.info5 || '-',
+                '[gymName]': settings.gymName,
+                '{name}': member.fullName // Backward compatibility
+            };
+
+            let result = template;
+            for (const [tag, value] of Object.entries(tags)) {
+                const regex = new RegExp(tag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g');
+                result = result.replace(regex, value);
+            }
+
+            return result;
+        }
+
         async function sendBulkMessages(event) {
             event.preventDefault();
 
-            const filter = document.getElementById('bulkFilter').value;
-            const messageTemplate = document.getElementById('bulkMessage').value;
+            const recipients = filterMembersForBulk();
+            const msg1Template = document.getElementById('bulkMessage').value;
+            const msg2Template = document.getElementById('bulkMessageSecondary').value;
 
-            let members = storage.getAll('members').filter(m => m.status === 'active' && m.whatsappNumber);
+            if (recipients.length === 0) {
+                UI.showToast('Tidak ada member yang sesuai filter!', 'warning');
+                return;
+            }
 
-            // Apply filter
-            if (filter !== 'all') {
-                if (filter === 'expiring') {
-                    const subscriptions = storage.getAll('subscriptions');
-                    const today = new Date();
-                    const thirtyDaysLater = new Date(today);
-                    thirtyDaysLater.setDate(thirtyDaysLater.getDate() + 30);
+            if (!confirm(`Kirim pesan ke ${recipients.length} member?`)) {
+                return;
+            }
 
-                    const expiringIds = subscriptions.filter(s => {
-                        const endDate = new Date(s.endDate);
-                        return s.status === 'active' && endDate >= today && endDate <= thirtyDaysLater;
-                    }).map(s => s.memberId);
+            // Show loading state
+            const btn = event.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = 'Sedang Mengirim...';
+            btn.disabled = true;
 
-                    members = members.filter(m => expiringIds.includes(m.id));
+            let sentCount = 0;
+            let failedCount = 0;
+
+            for (const member of recipients) {
+                // Personalize messages
+                const msg1 = processTags(msg1Template, member);
+                const msg2 = processTags(msg2Template, member);
+
+                // Send Message 1
+                const result1 = await whatsappService.sendMessage(
+                    member.whatsappNumber,
+                    msg1,
+                    member.id
+                );
+
+                if (result1.success) {
+                    sentCount++;
+
+                    // Send Message 2 if provided
+                    if (msg2) {
+                        await new Promise(r => setTimeout(r, 1000)); // Small delay between messages
+                        await whatsappService.sendMessage(
+                            member.whatsappNumber,
+                            msg2,
+                            member.id
+                        );
+                    }
                 } else {
-                    members = members.filter(m => m.religion === filter);
+                    failedCount++;
                 }
             }
 
-            const settings = storage.getAllData().settings;
-            const recipients = members.map(m => ({
-                memberId: m.id,
-                phoneNumber: m.whatsappNumber,
-                message: messageTemplate.replace('{name}', m.fullName).replace('{gymName}', settings.gymName)
-            }));
+            // Restore button
+            btn.innerHTML = originalText;
+            btn.disabled = false;
 
-            UI.showToast('Sending messages... Please wait.', 'info');
+            UI.showToast(`Pengiriman selesai! Terkirim: ${sentCount}, Gagal: ${failedCount}`, 'success');
             hideBulkMessageModal();
-
-            const results = await whatsappService.sendBulkMessages(recipients);
-            const successCount = results.filter(r => r.success).length;
-
-            UI.showToast(`Sent ${successCount}/${results.length} messages successfully!`, 'success');
             loadStatistics();
             loadMessages();
         }
@@ -650,31 +857,6 @@
                     UI.showToast(result.message, 'info');
                 }
             });
-        }
-
-        function updateBulkPreview() {
-            const filter = document.getElementById('bulkFilter').value;
-            let members = storage.getAll('members').filter(m => m.status === 'active' && m.whatsappNumber);
-
-            if (filter !== 'all') {
-                if (filter === 'expiring') {
-                    const subscriptions = storage.getAll('subscriptions');
-                    const today = new Date();
-                    const thirtyDaysLater = new Date(today);
-                    thirtyDaysLater.setDate(thirtyDaysLater.getDate() + 30);
-
-                    const expiringIds = subscriptions.filter(s => {
-                        const endDate = new Date(s.endDate);
-                        return s.status === 'active' && endDate >= today && endDate <= thirtyDaysLater;
-                    }).map(s => s.memberId);
-
-                    members = members.filter(m => expiringIds.includes(m.id));
-                } else {
-                    members = members.filter(m => m.religion === filter);
-                }
-            }
-
-            document.getElementById('recipientCount').textContent = members.length;
         }
 
         function viewMessage(id) {
@@ -716,8 +898,6 @@
             UI.hideModal('bulkMessageModal');
             document.getElementById('bulkMessage').value = '';
         }
-
-
 
         document.addEventListener('DOMContentLoaded', init);
     </script>

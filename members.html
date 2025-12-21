@@ -274,53 +274,76 @@
                 <button class="modal-close" onclick="hideMemberModal()">&times;</button>
             </div>
             <form onsubmit="saveMember(event)">
+                <input type="hidden" id="memberId">
                 <div class="modal-body">
-                    <input type="hidden" id="memberId">
-                    <div class="grid grid-2 gap-md">
+                    <div class="form-grid">
                         <div class="form-group">
-                            <label class="form-label">Full Name *</label>
+                            <label class="form-label">Sapaan</label>
+                            <select class="form-select" id="salutation">
+                                <option value="">Tanpa Sapaan</option>
+                                <option value="Pak">Pak</option>
+                                <option value="Bu">Bu</option>
+                                <option value="Mas">Mas</option>
+                                <option value="Mbak">Mbak</option>
+                                <option value="Kak">Kak</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Custom Sapaan</label>
+                            <input type="text" class="form-input" id="customSalutation">
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Nama Lengkap *</label>
                             <input type="text" class="form-input" id="fullName" required>
                         </div>
                         <div class="form-group">
-                            <label class="form-label">Phone *</label>
-                            <input type="tel" class="form-input" id="phone" required>
+                            <label class="form-label">Nama Panggilan *</label>
+                            <input type="text" class="form-input" id="nickname" required>
                         </div>
                     </div>
-                    <div class="grid grid-2 gap-md">
+                    <div class="form-grid">
                         <div class="form-group">
-                            <label class="form-label">WhatsApp Number *</label>
+                            <label class="form-label">Nomor WhatsApp *</label>
                             <input type="tel" class="form-input" id="whatsappNumber" required>
                         </div>
                         <div class="form-group">
-                            <label class="form-label">Gender *</label>
-                            <select class="form-select" id="gender" required>
+                            <label class="form-label">Pekerjaan</label>
+                            <input type="text" class="form-input" id="occupation">
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Gender</label>
+                            <select class="form-select" id="gender">
                                 <option value="male">Laki-laki</option>
                                 <option value="female">Perempuan</option>
                             </select>
                         </div>
-                    </div>
-                    <div class="grid grid-2 gap-md">
                         <div class="form-group">
-                            <label class="form-label">Religion *</label>
-                            <select class="form-select" id="religion" required>
+                            <label class="form-label">Agama</label>
+                            <select class="form-select" id="religion">
                                 <option value="islam">Islam</option>
-                                <option value="christian">Christian</option>
-                                <option value="catholic">Catholic</option>
+                                <option value="christian">Kristen</option>
+                                <option value="catholic">Katolik</option>
                                 <option value="hindu">Hindu</option>
                                 <option value="buddha">Buddha</option>
                             </select>
                         </div>
-                        <div class="form-group">
-                            <label class="form-label">Joined Date *</label>
-                            <input type="date" class="form-input" id="joinedDate" required>
-                        </div>
                     </div>
-                    <div class="form-group">
-                        <label class="form-label">Status</label>
-                        <select class="form-select" id="status">
-                            <option value="active">Active</option>
-                            <option value="inactive">Inactive</option>
-                        </select>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Tanggal Join</label>
+                            <input type="date" class="form-input" id="joinedDate">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Status</label>
+                            <select class="form-select" id="status">
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -433,9 +456,12 @@
             const member = storage.getById('members', id);
             document.getElementById('memberModalTitle').textContent = '✏️ Edit Member';
             document.getElementById('memberId').value = member.id;
+            document.getElementById('salutation').value = member.salutation || '';
+            document.getElementById('customSalutation').value = member.customSalutation || '';
             document.getElementById('fullName').value = member.fullName;
-            document.getElementById('phone').value = member.phone;
+            document.getElementById('nickname').value = member.nickname || '';
             document.getElementById('whatsappNumber').value = member.whatsappNumber;
+            document.getElementById('occupation').value = member.occupation || '';
             document.getElementById('gender').value = member.gender;
             document.getElementById('religion').value = member.religion;
             document.getElementById('joinedDate').value = member.joinedDate;
@@ -448,9 +474,12 @@
 
             const memberId = document.getElementById('memberId').value;
             const memberData = {
+                salutation: document.getElementById('salutation').value,
+                customSalutation: document.getElementById('customSalutation').value,
                 fullName: document.getElementById('fullName').value,
-                phone: document.getElementById('phone').value,
+                nickname: document.getElementById('nickname').value,
                 whatsappNumber: document.getElementById('whatsappNumber').value,
+                occupation: document.getElementById('occupation').value,
                 gender: document.getElementById('gender').value,
                 religion: document.getElementById('religion').value,
                 joinedDate: document.getElementById('joinedDate').value,
