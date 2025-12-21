@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaksi - FitZone Gym</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="modern-layout.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+        }
+
+        .modern-header {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 1rem 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .modern-header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-section {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+
+
+        .brand-text h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0;
+        }
+
+        .brand-text p {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin: 0;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-info p {
+            margin: 0;
+        }
+
+        .user-name {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .user-role {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        .modern-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .modern-layout {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .modern-sidebar {
+            width: 220px;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            padding: 1rem;
+            height: fit-content;
+            position: sticky;
+            top: 2rem;
+        }
+
+        .modern-sidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .modern-sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            color: #475569;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9375rem;
+            transition: all 0.2s;
+        }
+
+        .modern-sidebar a:hover {
+            background: #f1f5f9;
+        }
+
+        .modern-sidebar a.active {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .modern-main {
+            flex: 1;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0;
+        }
+
+        .filter-select {
+            padding: 0.5rem 2.5rem 0.5rem 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            background: white;
+            color: #1e293b;
+            font-size: 0.9375rem;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+        }
+
+        /* Transaction Table */
+        .transaction-card {
+            background: var(--bg-primary);
+            border-radius: 1rem;
+            padding: 0;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .transaction-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .transaction-table thead {
+            background: var(--bg-secondary);
+        }
+
+        .transaction-table th {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .transaction-table tbody tr {
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.2s;
+        }
+
+        .transaction-table tbody tr:hover {
+            background: var(--bg-secondary);
+        }
+
+        .transaction-table tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        .transaction-table td {
+            padding: 1.25rem 1.5rem;
+            font-size: 0.9375rem;
+            color: #1e293b;
+        }
+
+        .member-name {
+            font-weight: 600;
+        }
+
+        .transaction-date {
+            color: #64748b;
+        }
+
+        .transaction-amount {
+            font-weight: 600;
+        }
+
+        /* Status Badges */
+        .status-badge {
+            display: inline-block;
+            padding: 0.375rem 0.75rem;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .status-lunas {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .btn-detail-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9375rem;
+            transition: color 0.2s;
+        }
+
+        .btn-detail-link:hover {
+            color: #2563eb;
+        }
+
+        @media (max-width: 1024px) {
+            .modern-layout {
+                flex-direction: column;
+            }
+
+            .modern-sidebar {
+                width: 100%;
+                position: relative;
+                top: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Modern Header -->
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <div class="modern-header">
+        <div class="modern-header-content">
+            <div class="brand-section">
+                <div
+                    style="display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; background: transparent !important;">
+                    <img src="assets/LOGO%20PF%20GYM.png" alt="FitZone Gym"
+                        style="height: 45px; width: auto; object-fit: contain;">
+                </div>
+            </div>
+            <div class="header-actions">
+
+                <div class="user-info">
+                    <p class="user-name" id="currentUserName">Admin</p>
+                    <p class="user-role">admin</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="modern-container">
+        <div class="modern-layout">
+            <!-- Sidebar -->
+            <aside class="modern-sidebar">
+                <nav>
+                    <a href="index.html">
+                        <i class="ph ph-chart-bar sidebar-icon"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="registration.html">
+                        <i class="ph ph-clipboard-text sidebar-icon"></i>
+                        <span>Pendaftaran</span>
+                    </a>
+                    <a href="members.html">
+                        <i class="ph ph-users sidebar-icon"></i>
+                        <span>Member</span>
+                    </a>
+                    <a href="classes.html">
+                        <i class="ph ph-calendar-check sidebar-icon"></i>
+                        <span>Jadwal Kelas</span>
+                    </a>
+                    <a href="transactions.html" class="active">
+                        <i class="ph ph-wallet sidebar-icon"></i>
+                        <span>Transaksi</span>
+                    </a>
+                    <a href="stock.html">
+                        <i class="ph ph-package sidebar-icon"></i>
+                        <span>Stock Barang</span>
+                    </a>
+                    <a href="whatsapp-messages.html">
+                        <i class="ph ph-whatsapp-logo sidebar-icon"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                    <a href="settings.html">
+                        <i class="ph ph-gear sidebar-icon"></i>
+                        <span>Pengaturan</span>
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="modern-main">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1 class="page-title">Transaksi</h1>
+                    <select class="filter-select" id="statusFilter" onchange="filterTransactions()">
+                        <option value="">Semua Status</option>
+                        <option value="lunas">Lunas</option>
+                        <option value="pending">Pending</option>
+                    </select>
+                </div>
+
+                <!-- Transaction Table -->
+                <div class="transaction-card">
+                    <table class="transaction-table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Member</th>
+                                <th>Tipe</th>
+                                <th>Jumlah</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionTableBody">
+                            <!-- Transactions will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/whatsapp-service.js"></script>
+    <script src="js/holiday-service.js"></script>
+    <script src="js/notification-service.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        // Auth.requireAuth(); removed
+
+        let allTransactions = [];
+
+        function init() {
+            const user = Auth.getCurrentUser();
+            document.getElementById('currentUserName').textContent = user.fullName;
+            loadTransactions();
+        }
+
+        function loadTransactions() {
+            // Sample data - replace with actual storage data
+            allTransactions = [
+                {
+                    id: 1,
+                    date: '2024-12-15',
+                    member: 'Budi Santoso',
+                    type: 'Membership Premium',
+                    amount: 500000,
+                    status: 'lunas'
+                },
+                {
+                    id: 2,
+                    date: '2024-12-14',
+                    member: 'Siti Rahayu',
+                    type: 'Membership Basic',
+                    amount: 300000,
+                    status: 'lunas'
+                },
+                {
+                    id: 3,
+                    date: '2024-12-13',
+                    member: 'Ahmad Fauzi',
+                    type: 'Membership VIP',
+                    amount: 800000,
+                    status: 'pending'
+                }
+            ];
+
+            renderTransactions(allTransactions);
+        }
+
+        function filterTransactions() {
+            const statusFilter = document.getElementById('statusFilter').value;
+
+            let filtered = allTransactions;
+            if (statusFilter) {
+                filtered = allTransactions.filter(t => t.status === statusFilter);
+            }
+
+            renderTransactions(filtered);
+        }
+
+        function renderTransactions(transactions) {
+            const tbody = document.getElementById('transactionTableBody');
+
+            if (transactions.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #64748b; padding: 2rem;">Tidak ada transaksi</td></tr>';
+                return;
+            }
+
+            const html = transactions.map(t => {
+                const statusClass = t.status === 'lunas' ? 'status-lunas' : 'status-pending';
+                const statusText = t.status === 'lunas' ? 'Lunas' : 'Pending';
+                const formattedAmount = 'Rp ' + t.amount.toLocaleString('id-ID');
+
+                return `
+                    <tr>
+                        <td class="transaction-date">${formatDate(t.date)}</td>
+                        <td class="member-name">${t.member}</td>
+                        <td>${t.type}</td>
+                        <td class="transaction-amount">${formattedAmount}</td>
+                        <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                        <td>
+                            <a href="#" class="btn-detail-link" onclick="viewDetail(${t.id}); return false;">
+                                📄 Detail
+                            </a>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            tbody.innerHTML = html;
+        }
+
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            const options = { year: 'numeric', month: '2-digit', day: '2-digit' };
+            return date.toLocaleDateString('id-ID', options);
+        }
+
+        function viewDetail(id) {
+            alert('View transaction detail for ID: ' + id);
+            // Implement detail view
+        }
+
+
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+
+</html>

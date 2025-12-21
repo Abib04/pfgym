@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - FitZone Gym</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="modern-layout.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+        }
+
+        .modern-header {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 1rem 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .modern-header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-section {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+
+
+        .brand-text h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0;
+        }
+
+        .brand-text p {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin: 0;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-info p {
+            margin: 0;
+        }
+
+        .user-name {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .user-role {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        .modern-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .modern-layout {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .modern-sidebar {
+            width: 220px;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            padding: 1rem;
+            height: fit-content;
+            position: sticky;
+            top: 2rem;
+        }
+
+        .modern-sidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .modern-sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            color: #475569;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9375rem;
+            transition: all 0.2s;
+        }
+
+        .modern-sidebar a:hover {
+            background: #f1f5f9;
+        }
+
+        .modern-sidebar a.active {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .modern-main {
+            flex: 1;
+        }
+
+        .page-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0 0 2rem 0;
+        }
+
+        .settings-card {
+            background: var(--bg-primary);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .settings-card-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0 0 1.5rem 0;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        @media (max-width: 1024px) {
+            .modern-layout {
+                flex-direction: column;
+            }
+
+            .modern-sidebar {
+                width: 100%;
+                position: relative;
+                top: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Modern Header -->
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <div class="modern-header">
+        <div class="modern-header-content">
+            <div class="brand-section">
+                <div
+                    style="display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; background: transparent !important;">
+                    <img src="assets/LOGO%20PF%20GYM.png" alt="FitZone Gym"
+                        style="height: 45px; width: auto; object-fit: contain;">
+                </div>
+            </div>
+            <div class="header-actions">
+
+                <div class="user-info">
+                    <p class="user-name" id="currentUserName">Admin</p>
+                    <p class="user-role">admin</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="modern-container">
+        <div class="modern-layout">
+            <!-- Sidebar -->
+            <aside class="modern-sidebar">
+                <nav>
+                    <a href="index.html">
+                        <i class="ph ph-chart-bar sidebar-icon"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="registration.html">
+                        <i class="ph ph-clipboard-text sidebar-icon"></i>
+                        <span>Pendaftaran</span>
+                    </a>
+                    <a href="members.html">
+                        <i class="ph ph-users sidebar-icon"></i>
+                        <span>Member</span>
+                    </a>
+                    <a href="classes.html">
+                        <i class="ph ph-calendar-check sidebar-icon"></i>
+                        <span>Jadwal Kelas</span>
+                    </a>
+                    <a href="transactions.html">
+                        <i class="ph ph-wallet sidebar-icon"></i>
+                        <span>Transaksi</span>
+                    </a>
+                    <a href="stock.html">
+                        <i class="ph ph-package sidebar-icon"></i>
+                        <span>Stock Barang</span>
+                    </a>
+                    <a href="whatsapp-messages.html">
+                        <i class="ph ph-whatsapp-logo sidebar-icon"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                    <a href="settings.html" class="active">
+                        <i class="ph ph-gear sidebar-icon"></i>
+                        <span>Pengaturan</span>
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="modern-main">
+                <h1 class="page-title">Pengaturan</h1>
+
+                <!-- General Settings -->
+                <div class="settings-card">
+                    <h3 class="settings-card-title">🏢 Pengaturan Umum</h3>
+                    <form onsubmit="saveGeneralSettings(event)">
+                        <div class="grid grid-2 gap-md">
+                            <div class="form-group">
+                                <label class="form-label">Nama Gym</label>
+                                <input type="text" class="form-input" id="gymName" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Telepon</label>
+                                <input type="tel" class="form-input" id="gymPhone">
+                            </div>
+                        </div>
+                        <div class="grid grid-2 gap-md">
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-input" id="gymEmail">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Alamat</label>
+                                <input type="text" class="form-input" id="gymAddress">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">💾 Simpan Pengaturan Umum</button>
+                    </form>
+                </div>
+
+                <!-- WhatsApp API Settings -->
+                <div class="settings-card">
+                    <h3 class="settings-card-title">💬 Pengaturan WhatsApp API</h3>
+                    <div class="alert alert-info mb-3">
+                        <strong>ℹ️ Info:</strong> Configure your WhatsApp API integration. Supports Fonnte, Wablas, and
+                        other providers. Leave blank to use demo mode.
+                    </div>
+                    <form onsubmit="saveWhatsAppSettings(event)">
+                        <div class="form-group">
+                            <label class="form-label">API URL</label>
+                            <input type="url" class="form-input" id="whatsappApiUrl"
+                                placeholder="https://api.fonnte.com/send">
+                            <small class="text-secondary">Example: https://api.fonnte.com/send</small>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">API Key/Token</label>
+                            <input type="text" class="form-input" id="whatsappApiKey" placeholder="Your API key">
+                            <small class="text-secondary">Get your API key from your WhatsApp service provider</small>
+                        </div>
+                        <div style="display: flex; gap: 0.75rem;">
+                            <button type="submit" class="btn btn-primary">💾 Simpan WhatsApp Settings</button>
+                            <button type="button" class="btn btn-accent" onclick="testWhatsAppConnection()">🧪 Test
+                                Connection</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Notification Settings -->
+                <div class="settings-card">
+                    <h3 class="settings-card-title">🔔 Pengaturan Notifikasi</h3>
+                    <form onsubmit="saveNotificationSettings(event)">
+                        <div class="form-group">
+                            <label class="flex items-center gap-sm cursor-pointer">
+                                <input type="checkbox" class="form-checkbox" id="autoSendGreetings">
+                                <span>Auto-send Religious Holiday Greetings</span>
+                            </label>
+                            <small class="text-secondary">Automatically send greetings on religious holidays</small>
+                        </div>
+                        <div class="form-group">
+                            <label class="flex items-center gap-sm cursor-pointer">
+                                <input type="checkbox" class="form-checkbox" id="autoSendReminders">
+                                <span>Auto-send Membership Reminders</span>
+                            </label>
+                            <small class="text-secondary">Automatically send reminders for expiring memberships</small>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Reminder Days Before Expiry</label>
+                            <div class="flex gap-sm items-center">
+                                <label class="flex items-center gap-xs">
+                                    <input type="checkbox" class="form-checkbox" id="remind7" value="7" checked>
+                                    <span>7 days</span>
+                                </label>
+                                <label class="flex items-center gap-xs">
+                                    <input type="checkbox" class="form-checkbox" id="remind3" value="3" checked>
+                                    <span>3 days</span>
+                                </label>
+                                <label class="flex items-center gap-xs">
+                                    <input type="checkbox" class="form-checkbox" id="remind1" value="1" checked>
+                                    <span>1 day</span>
+                                </label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">💾 Simpan Notification Settings</button>
+                    </form>
+                </div>
+
+                <!-- Data Management -->
+                <div class="settings-card">
+                    <h3 class="settings-card-title">💾 Data Management</h3>
+                    <div class="flex gap-md">
+                        <button class="btn btn-accent" onclick="exportData()">
+                            📤 Export Data (JSON)
+                        </button>
+                        <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()">
+                            📥 Import Data
+                        </button>
+                        <input type="file" id="importFile" accept=".json" style="display: none;"
+                            onchange="importData(event)">
+                        <button class="btn btn-warning" onclick="resetData()">
+                            🔄 Reset to Default Data
+                        </button>
+                        <button class="btn btn-error" onclick="clearAllData()">
+                            🗑️ Clear All Data
+                        </button>
+                    </div>
+                    <div class="alert alert-warning mt-3">
+                        <strong>⚠️ Warning:</strong> Backup your data before resetting or clearing. These actions cannot
+                        be undone.
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src"js/whatsapp-service.js"></script>
+    <script src="js/holiday-service.js"></script>
+    <script src="js/notification-service.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        // Auth.requireAuth(); removed
+
+        function init() {
+            const user = Auth.getCurrentUser();
+            document.getElementById('currentUserName').textContent = user.fullName;
+            loadSettings();
+        }
+
+        function loadSettings() {
+            const data = storage.getAllData();
+            const settings = data.settings;
+
+            // General settings
+            document.getElementById('gymName').value = settings.gymName || '';
+            document.getElementById('gymPhone').value = settings.gymPhone || '';
+            document.getElementById('gymEmail').value = settings.gymEmail || '';
+            document.getElementById('gymAddress').value = settings.gymAddress || '';
+
+            // WhatsApp settings
+            document.getElementById('whatsappApiUrl').value = settings.whatsappApiUrl || '';
+            document.getElementById('whatsappApiKey').value = settings.whatsappApiKey || '';
+
+            // Notification settings
+            document.getElementById('autoSendGreetings').checked = settings.autoSendGreetings !== false;
+            document.getElementById('autoSendReminders').checked = settings.autoSendReminders !== false;
+
+            // Reminder days
+            const reminderDays = settings.reminderDays || [7, 3, 1];
+            document.getElementById('remind7').checked = reminderDays.includes(7);
+            document.getElementById('remind3').checked = reminderDays.includes(3);
+            document.getElementById('remind1').checked = reminderDays.includes(1);
+        }
+
+        function saveGeneralSettings(event) {
+            event.preventDefault();
+
+            const data = storage.getAllData();
+            data.settings.gymName = document.getElementById('gymName').value;
+            data.settings.gymPhone = document.getElementById('gymPhone').value;
+            data.settings.gymEmail = document.getElementById('gymEmail').value;
+            data.settings.gymAddress = document.getElementById('gymAddress').value;
+
+            storage.saveAllData(data);
+            UI.showToast('General settings saved!', 'success');
+        }
+
+        function saveWhatsAppSettings(event) {
+            event.preventDefault();
+
+            const data = storage.getAllData();
+            data.settings.whatsappApiUrl = document.getElementById('whatsappApiUrl').value;
+            data.settings.whatsappApiKey = document.getElementById('whatsappApiKey').value;
+
+            storage.saveAllData(data);
+            whatsappService.loadSettings(); // Reload settings in service
+
+            UI.showToast('WhatsApp settings saved!', 'success');
+        }
+
+        function saveNotificationSettings(event) {
+            event.preventDefault();
+
+            const reminderDays = [];
+            if (document.getElementById('remind7').checked) reminderDays.push(7);
+            if (document.getElementById('remind3').checked) reminderDays.push(3);
+            if (document.getElementById('remind1').checked) reminderDays.push(1);
+
+            const data = storage.getAllData();
+            data.settings.autoSendGreetings = document.getElementById('autoSendGreetings').checked;
+            data.settings.autoSendReminders = document.getElementById('autoSendReminders').checked;
+            data.settings.reminderDays = reminderDays;
+
+            storage.saveAllData(data);
+            UI.showToast('Notification settings saved!', 'success');
+        }
+
+        async function testWhatsAppConnection() {
+            const apiUrl = document.getElementById('whatsappApiUrl').value;
+            const apiKey = document.getElementById('whatsappApiKey').value;
+
+            if (!apiUrl || !apiKey) {
+                UI.showToast('Please fill in API URL and API Key first', 'warning');
+                return;
+            }
+
+            UI.showToast('Testing connection...', 'info');
+
+            // This is a mock test - in production, you would send a test message
+            setTimeout(() => {
+                UI.showToast('Connection test completed! (Demo mode - check console)', 'success');
+                console.log('WhatsApp API Test:', { apiUrl, apiKey: '***' });
+            }, 1500);
+        }
+
+        function exportData() {
+            storage.exportData();
+            UI.showToast('Data exported successfully!', 'success');
+        }
+
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                try {
+                    const jsonData = e.target.result;
+                    const success = storage.importData(jsonData);
+
+                    if (success) {
+                        UI.showToast('Data imported successfully! Reloading...', 'success');
+                        setTimeout(() => location.reload(), 1500);
+                    } else {
+                        UI.showToast('Failed to import data', 'error');
+                    }
+                } catch (error) {
+                    UI.showToast('Error importing data: ' + error.message, 'error');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function resetData() {
+            UI.confirm('Reset all data to defaults? This will remove all custom data!', () => {
+                storage.resetToDefaults();
+                UI.showToast('Data reset to defaults! Reloading...', 'success');
+                setTimeout(() => location.reload(), 1500);
+            });
+        }
+
+        function clearAllData() {
+            UI.confirm('Clear ALL data? This action cannot be undone!', () => {
+                localStorage.clear();
+                sessionStorage.clear();
+                UI.showToast('All data cleared! Redirecting...', 'success');
+                setTimeout(() => window.location.href = 'index.html', 1500);
+            });
+        }
+
+
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+
+</html>

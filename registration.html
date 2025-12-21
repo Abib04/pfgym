@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Member - FitZone Gym</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="modern-layout.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+        }
+
+        .modern-header {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 1rem 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .modern-header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-section {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+
+
+        .brand-text h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0;
+        }
+
+        .brand-text p {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin: 0;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-info p {
+            margin: 0;
+        }
+
+        .user-name {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .user-role {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        .modern-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .modern-layout {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .modern-sidebar {
+            width: 220px;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            padding: 1rem;
+            height: fit-content;
+            position: sticky;
+            top: 2rem;
+        }
+
+        .modern-sidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .modern-sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            color: #475569;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9375rem;
+            transition: all 0.2s;
+        }
+
+        .modern-sidebar a:hover {
+            background: #f1f5f9;
+        }
+
+        .modern-sidebar a.active {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .modern-main {
+            flex: 1;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .page-subtitle {
+            color: #64748b;
+            margin: 0;
+        }
+
+        /* Registration Form Card */
+        .form-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+        }
+
+        .form-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .form-section-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin: 0 0 1rem 0;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .form-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .form-group-full {
+            grid-column: 1 / -1;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .btn-cancel {
+            padding: 0.75rem 1.5rem;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            color: #64748b;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-cancel:hover {
+            background: #f8fafc;
+        }
+
+        .btn-submit {
+            padding: 0.75rem 2rem;
+            background: #3b82f6;
+            border: none;
+            border-radius: 0.5rem;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-submit:hover {
+            background: #2563eb;
+        }
+
+        @media (max-width: 1024px) {
+            .modern-layout {
+                flex-direction: column;
+            }
+
+            .modern-sidebar {
+                width: 100%;
+                position: relative;
+                top: 0;
+            }
+
+            .form-grid,
+            .form-grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Modern Header -->
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <div class="modern-header">
+        <div class="modern-header-content">
+            <div class="brand-section">
+                <div
+                    style="display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; background: transparent !important;">
+                    <img src="assets/LOGO%20PF%20GYM.png" alt="FitZone Gym"
+                        style="height: 45px; width: auto; object-fit: contain;">
+                </div>
+            </div>
+            <div class="header-actions">
+
+                <div class="user-info">
+                    <p class="user-name" id="currentUserName">Admin</p>
+                    <p class="user-role">admin</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="modern-container">
+        <div class="modern-layout">
+            <!-- Sidebar -->
+            <aside class="modern-sidebar">
+                <nav>
+                    <a href="index.html">
+                        <i class="ph ph-chart-bar sidebar-icon"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="registration.html" class="active">
+                        <i class="ph ph-clipboard-text sidebar-icon"></i>
+                        <span>Pendaftaran</span>
+                    </a>
+                    <a href="members.html">
+                        <i class="ph ph-users sidebar-icon"></i>
+                        <span>Member</span>
+                    </a>
+                    <a href="classes.html">
+                        <i class="ph ph-calendar-check sidebar-icon"></i>
+                        <span>Jadwal Kelas</span>
+                    </a>
+                    <a href="transactions.html">
+                        <i class="ph ph-wallet sidebar-icon"></i>
+                        <span>Transaksi</span>
+                    </a>
+                    <a href="stock.html">
+                        <i class="ph ph-package sidebar-icon"></i>
+                        <span>Stock Barang</span>
+                    </a>
+                    <a href="whatsapp-messages.html">
+                        <i class="ph ph-whatsapp-logo sidebar-icon"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                    <a href="settings.html">
+                        <i class="ph ph-gear sidebar-icon"></i>
+                        <span>Pengaturan</span>
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="modern-main">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1 class="page-title">Pendaftaran Member Baru</h1>
+                    <p class="page-subtitle">Isi form di bawah untuk mendaftarkan member baru</p>
+                </div>
+
+                <!-- Registration Form -->
+                <form class="form-card" onsubmit="handleSubmit(event)">
+                    <!-- Personal Information -->
+                    <div class="form-section">
+                        <h2 class="form-section-title">Informasi Pribadi</h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Nama Lengkap *</label>
+                                <input type="text" class="form-input" id="fullName" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-input" id="email">
+                            </div>
+                        </div>
+                        <div class="form-grid-3">
+                            <div class="form-group">
+                                <label class="form-label">Tanggal Lahir</label>
+                                <input type="date" class="form-input" id="dateOfBirth">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Jenis Kelamin *</label>
+                                <select class="form-select" id="gender" required>
+                                    <option value="male">Laki-laki</option>
+                                    <option value="female">Perempuan</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Agama *</label>
+                                <select class="form-select" id="religion" required>
+                                    <option value="islam">Islam</option>
+                                    <option value="christian">Kristen</option>
+                                    <option value="catholic">Katolik</option>
+                                    <option value="hindu">Hindu</option>
+                                    <option value="buddha">Buddha</option>
+                                    <option value="confucius">Konghucu</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group form-group-full">
+                            <label class="form-label">Alamat</label>
+                            <textarea class="form-textarea" id="address" rows="2"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Contact Information -->
+                    <div class="form-section">
+                        <h2 class="form-section-title">Informasi Kontak</h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Nomor Telepon *</label>
+                                <input type="tel" class="form-input" id="phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Nomor WhatsApp *</label>
+                                <input type="tel" class="form-input" id="whatsappNumber" required
+                                    placeholder="628123456789">
+                                <small class="text-secondary">Format: 628xxx</small>
+                            </div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Kontak Darurat - Nama</label>
+                                <input type="text" class="form-input" id="emergencyContactName">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Kontak Darurat - Telepon</label>
+                                <input type="tel" class="form-input" id="emergencyContactPhone">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Membership Information -->
+                    <div class="form-section">
+                        <h2 class="form-section-title">Informasi Keanggotaan</h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Tanggal Bergabung *</label>
+                                <input type="date" class="form-input" id="joinedDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Status</label>
+                                <select class="form-select" id="status">
+                                    <option value="active">Active</option>
+                                    <option value="inactive">Inactive</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group form-group-full">
+                            <label class="form-label">Catatan</label>
+                            <textarea class="form-textarea" id="notes" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <button type="button" class="btn-cancel"
+                            onclick="window.location.href='members.html'">Batal</button>
+                        <button type="submit" class="btn-submit">💾 Simpan Member</button>
+                    </div>
+                </form>
+            </main>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        // Auth.requireAuth(); removed
+
+        function init() {
+            const user = Auth.getCurrentUser();
+            document.getElementById('currentUserName').textContent = user.fullName;
+
+            // Set default joined date to today
+            document.getElementById('joinedDate').valueAsDate = new Date();
+        }
+
+        function handleSubmit(event) {
+            event.preventDefault();
+
+            const memberData = {
+                memberCode: generateMemberCode(),
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                whatsappNumber: document.getElementById('whatsappNumber').value,
+                dateOfBirth: document.getElementById('dateOfBirth').value || null,
+                gender: document.getElementById('gender').value,
+                religion: document.getElementById('religion').value,
+                address: document.getElementById('address').value,
+                emergencyContactName: document.getElementById('emergencyContactName').value,
+                emergencyContactPhone: document.getElementById('emergencyContactPhone').value,
+                joinedDate: document.getElementById('joinedDate').value,
+                status: document.getElementById('status').value,
+                notes: document.getElementById('notes').value,
+                photo: null
+            };
+
+            try {
+                storage.create('members', memberData);
+                UI.showToast('Member berhasil didaftarkan!', 'success');
+                setTimeout(() => {
+                    window.location.href = 'members.html';
+                }, 1000);
+            } catch (error) {
+                UI.showToast('Error: ' + error.message, 'error');
+            }
+        }
+
+
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+
+</html>

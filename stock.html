@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Barang - FitZone Gym</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="modern-layout.css">
+    <style>
+        /* Stock Grid */
+        .stock-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stock-card {
+            background: var(--bg-primary);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s;
+            border: 1px solid var(--border-color);
+        }
+
+        .stock-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .stock-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .stock-name {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .stock-category {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: #eff6ff;
+            color: #3b82f6;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .stock-info {
+            margin-bottom: 1rem;
+        }
+
+        .stock-info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .stock-label {
+            color: var(--text-secondary);
+        }
+
+        .stock-value {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .stock-quantity {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #3b82f6;
+            text-align: center;
+            margin: 1rem 0;
+        }
+
+        .stock-low {
+            color: #ef4444;
+        }
+
+        .stock-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-edit,
+        .btn-delete {
+            flex: 1;
+            padding: 0.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-edit {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: #2563eb;
+        }
+
+        .btn-delete {
+            background: #fef2f2;
+            color: #ef4444;
+        }
+
+        .btn-delete:hover {
+            background: #fee2e2;
+        }
+
+        @media (max-width: 768px) {
+            .stock-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Modern Header -->
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <div class="modern-header">
+        <div class="modern-header-content">
+            <div class="brand-section">
+                <div
+                    style="display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; background: transparent !important;">
+                    <img src="assets/LOGO%20PF%20GYM.png" alt="FitZone Gym"
+                        style="height: 45px; width: auto; object-fit: contain;">
+                </div>
+            </div>
+            <div class="header-actions">
+
+                <div class="user-info">
+                    <p class="user-name" id="currentUserName">Admin</p>
+                    <p class="user-role">Administrator</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="modern-container">
+        <div class="modern-layout">
+            <!-- Sidebar -->
+            <aside class="modern-sidebar">
+                <nav>
+                    <a href="index.html">
+                        <i class="ph ph-chart-bar sidebar-icon"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="registration.html">
+                        <i class="ph ph-clipboard-text sidebar-icon"></i>
+                        <span>Pendaftaran</span>
+                    </a>
+                    <a href="members.html">
+                        <i class="ph ph-users sidebar-icon"></i>
+                        <span>Member</span>
+                    </a>
+                    <a href="classes.html">
+                        <i class="ph ph-calendar-check sidebar-icon"></i>
+                        <span>Jadwal Kelas</span>
+                    </a>
+                    <a href="transactions.html">
+                        <i class="ph ph-wallet sidebar-icon"></i>
+                        <span>Transaksi</span>
+                    </a>
+                    <a href="stock.html" class="active">
+                        <i class="ph ph-package sidebar-icon"></i>
+                        <span>Stock Barang</span>
+                    </a>
+                    <a href="whatsapp-messages.html">
+                        <i class="ph ph-whatsapp-logo sidebar-icon"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                    <a href="settings.html">
+                        <i class="ph ph-gear sidebar-icon"></i>
+                        <span>Pengaturan</span>
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="modern-main">
+                <!-- Page Header -->
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <h1 style="font-size: 1.75rem; font-weight: 700; color: #1e293b; margin: 0;">Stock Barang</h1>
+                    <button class="btn btn-primary" onclick="showAddStockModal()">
+                        ➕ Tambah Barang
+                    </button>
+                </div>
+
+                <!-- Stock Grid -->
+                <div class="stock-grid" id="stockGrid">
+                    <!-- Stock items will be loaded here -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Add/Edit Stock Modal -->
+    <div id="stockModal" class="modal-overlay hidden" onclick="if(event.target === this) hideStockModal()">
+        <div class="modal" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2 class="modal-title" id="stockModalTitle">➕ Tambah Barang</h2>
+                <button class="modal-close" onclick="hideStockModal()">&times;</button>
+            </div>
+            <form onsubmit="saveStock(event)">
+                <div class="modal-body">
+                    <input type="hidden" id="stockId">
+                    <div class="form-group">
+                        <label class="form-label">Nama Barang *</label>
+                        <input type="text" class="form-input" id="itemName" required>
+                    </div>
+                    <div class="grid grid-2 gap-md">
+                        <div class="form-group">
+                            <label class="form-label">Kategori *</label>
+                            <select class="form-select" id="category" required>
+                                <option value="snack">Snack</option>
+                                <option value="minuman">Minuman</option>
+                                <option value="suplemen">Suplemen</option>
+                                <option value="alat">Alat Gym</option>
+                                <option value="lainnya">Lainnya</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Harga Jual (Rp) *</label>
+                            <input type="number" class="form-input" id="price" required min="0">
+                        </div>
+                    </div>
+                    <div class="grid grid-2 gap-md">
+                        <div class="form-group">
+                            <label class="form-label">Stock Saat Ini *</label>
+                            <input type="number" class="form-input" id="quantity" required min="0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Minimum Stock</label>
+                            <input type="number" class="form-input" id="minStock" value="5" min="0">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Keterangan</label>
+                        <textarea class="form-textarea" id="description" rows="2"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-ghost" onclick="hideStockModal()">Batal</button>
+                    <button type="submit" class="btn btn-primary">💾 Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        // Auth.requireAuth(); removed
+
+        let allStocks = [];
+
+        function init() {
+            const user = Auth.getCurrentUser();
+            document.getElementById('currentUserName').textContent = user.fullName;
+            loadStocks();
+        }
+
+        function loadStocks() {
+            allStocks = storage.getAll('stocks') || [];
+            renderStocks();
+        }
+
+        function renderStocks() {
+            const grid = document.getElementById('stockGrid');
+
+            if (allStocks.length === 0) {
+                grid.innerHTML = '<p style="color: #64748b; text-align: center; grid-column: 1/-1;">Belum ada stock barang</p>';
+                return;
+            }
+
+            const html = allStocks.map(stock => {
+                const isLowStock = stock.quantity <= stock.minStock;
+                const categoryNames = {
+                    'snack': 'Snack',
+                    'minuman': 'Minuman',
+                    'suplemen': 'Suplemen',
+                    'alat': 'Alat Gym',
+                    'lainnya': 'Lainnya'
+                };
+
+                return `
+                    <div class="stock-card">
+                        <div class="stock-header">
+                            <h3 class="stock-name">${stock.itemName}</h3>
+                            <span class="stock-category">${categoryNames[stock.category]}</span>
+                        </div>
+                        <div class="stock-info">
+                            <div class="stock-info-row">
+                                <span class="stock-label">Harga:</span>
+                                <span class="stock-value">Rp ${stock.price.toLocaleString('id-ID')}</span>
+                            </div>
+                            <div class="stock-info-row">
+                                <span class="stock-label">Min. Stock:</span>
+                                <span class="stock-value">${stock.minStock}</span>
+                            </div>
+                            ${stock.description ? `
+                            <div class="stock-info-row">
+                                <span class="stock-label">Ket:</span>
+                                <span class="stock-value">${stock.description}</span>
+                            </div>
+                            ` : ''}
+                        </div>
+                        <div class="stock-quantity ${isLowStock ? 'stock-low' : ''}">
+                            ${stock.quantity}
+                            ${isLowStock ? '<br><small style="font-size: 0.875rem;">⚠️ Stock Rendah</small>' : ''}
+                        </div>
+                        <div class="stock-actions">
+                            <button class="btn-edit" onclick="editStock(${stock.id})">✏️ Edit</button>
+                            <button class="btn-delete" onclick="deleteStock(${stock.id})">🗑️ Hapus</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            grid.innerHTML = html;
+        }
+
+        function showAddStockModal() {
+            document.getElementById('stockModalTitle').textContent = '➕ Tambah Barang';
+            document.getElementById('stockId').value = '';
+            document.getElementById('stockModal').querySelector('form').reset();
+            document.getElementById('minStock').value = '5';
+            UI.showModal('stockModal');
+        }
+
+        function editStock(id) {
+            const stock = storage.getById('stocks', id);
+            document.getElementById('stockModalTitle').textContent = '✏️ Edit Barang';
+            document.getElementById('stockId').value = stock.id;
+            document.getElementById('itemName').value = stock.itemName;
+            document.getElementById('category').value = stock.category;
+            document.getElementById('price').value = stock.price;
+            document.getElementById('quantity').value = stock.quantity;
+            document.getElementById('minStock').value = stock.minStock;
+            document.getElementById('description').value = stock.description || '';
+            UI.showModal('stockModal');
+        }
+
+        function saveStock(event) {
+            event.preventDefault();
+
+            const stockId = document.getElementById('stockId').value;
+            const stockData = {
+                itemName: document.getElementById('itemName').value,
+                category: document.getElementById('category').value,
+                price: parseInt(document.getElementById('price').value),
+                quantity: parseInt(document.getElementById('quantity').value),
+                minStock: parseInt(document.getElementById('minStock').value),
+                description: document.getElementById('description').value
+            };
+
+            try {
+                if (stockId) {
+                    storage.update('stocks', parseInt(stockId), stockData);
+                    UI.showToast('Stock berhasil diupdate!', 'success');
+                } else {
+                    storage.create('stocks', stockData);
+                    UI.showToast('Barang berhasil ditambahkan!', 'success');
+                }
+
+                hideStockModal();
+                loadStocks();
+            } catch (error) {
+                UI.showToast('Error: ' + error.message, 'error');
+            }
+        }
+
+        function deleteStock(id) {
+            UI.confirm('Apakah Anda yakin ingin menghapus barang ini?', () => {
+                storage.delete('stocks', id);
+                UI.showToast('Barang berhasil dihapus!', 'success');
+                loadStocks();
+            });
+        }
+
+        function hideStockModal() {
+            UI.hideModal('stockModal');
+        }
+
+
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+
+</html>

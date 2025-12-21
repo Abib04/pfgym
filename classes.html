@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Kelas - FitZone Gym</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="modern-layout.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+        }
+
+        .modern-header {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 1rem 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .modern-header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-section {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+
+
+        .brand-text h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0;
+        }
+
+        .brand-text p {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin: 0;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-info p {
+            margin: 0;
+        }
+
+        .user-name {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .user-role {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        .modern-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .modern-layout {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .modern-sidebar {
+            width: 220px;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            padding: 1rem;
+            height: fit-content;
+            position: sticky;
+            top: 2rem;
+        }
+
+        .modern-sidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .modern-sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            color: #475569;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9375rem;
+            transition: all 0.2s;
+        }
+
+        .modern-sidebar a:hover {
+            background: #f1f5f9;
+        }
+
+        .modern-sidebar a.active {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .modern-main {
+            flex: 1;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0;
+        }
+
+        /* Class Cards */
+        .class-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .class-card {
+            background: var(--bg-primary);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s;
+            border: 1px solid var(--border-color);
+        }
+
+        .class-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .class-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .class-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .class-icon {
+            background: #eff6ff;
+            color: #3b82f6;
+            width: 40px;
+            height: 40px;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .class-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .class-info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .class-info-icon {
+            color: #94a3b8;
+            font-size: 1rem;
+        }
+
+        /* Progress Bar */
+        .capacity-section {
+            margin-bottom: 1rem;
+        }
+
+        .capacity-label {
+            font-size: 0.875rem;
+            color: #64748b;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .capacity-value {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+            border-radius: 9999px;
+            transition: width 0.3s;
+        }
+
+        .btn-detail {
+            width: 100%;
+            background: #3b82f6;
+            color: white;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9375rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-detail:hover {
+            background: #2563eb;
+        }
+
+        .btn-add {
+            background: #3b82f6;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9375rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .btn-add:hover {
+            background: #2563eb;
+        }
+
+        @media (max-width: 1024px) {
+            .modern-layout {
+                flex-direction: column;
+            }
+
+            .modern-sidebar {
+                width: 100%;
+                position: relative;
+                top: 0;
+            }
+
+            .class-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Modern Header -->
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <div class="modern-header">
+        <div class="modern-header-content">
+            <div class="brand-section">
+                <div
+                    style="display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; background: transparent !important;">
+                    <img src="assets/LOGO%20PF%20GYM.png" alt="FitZone Gym"
+                        style="height: 45px; width: auto; object-fit: contain;">
+                </div>
+            </div>
+            <div class="header-actions">
+
+                <div class="user-info">
+                    <p class="user-name" id="currentUserName">Admin</p>
+                    <p class="user-role">admin</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="modern-container">
+        <div class="modern-layout">
+            <!-- Sidebar -->
+            <aside class="modern-sidebar">
+                <nav>
+                    <a href="index.html">
+                        <i class="ph ph-chart-bar sidebar-icon"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="registration.html">
+                        <i class="ph ph-clipboard-text sidebar-icon"></i>
+                        <span>Pendaftaran</span>
+                    </a>
+                    <a href="members.html">
+                        <i class="ph ph-users sidebar-icon"></i>
+                        <span>Member</span>
+                    </a>
+                    <a href="classes.html" class="active">
+                        <i class="ph ph-calendar-check sidebar-icon"></i>
+                        <span>Jadwal Kelas</span>
+                    </a>
+                    <a href="transactions.html">
+                        <i class="ph ph-wallet sidebar-icon"></i>
+                        <span>Transaksi</span>
+                    </a>
+                    <a href="stock.html">
+                        <i class="ph ph-package sidebar-icon"></i>
+                        <span>Stock Barang</span>
+                    </a>
+                    <a href="whatsapp-messages.html">
+                        <i class="ph ph-whatsapp-logo sidebar-icon"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                    <a href="settings.html">
+                        <i class="ph ph-gear sidebar-icon"></i>
+                        <span>Pengaturan</span>
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="modern-main">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1 class="page-title">Jadwal Kelas</h1>
+                    <button class="btn-add" onclick="showAddClassModal()">
+                        ➕ Tambah Jadwal
+                    </button>
+                </div>
+
+                <!-- Class Cards Grid -->
+                <div class="class-grid" id="classGrid">
+                    <!-- Classes will be loaded here -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/whatsapp-service.js"></script>
+    <script src="js/holiday-service.js"></script>
+    <script src="js/notification-service.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        // Auth.requireAuth(); removed
+
+        function init() {
+            const user = Auth.getCurrentUser();
+            document.getElementById('currentUserName').textContent = user.fullName;
+            loadClasses();
+        }
+
+        function loadClasses() {
+            // Sample data - replace with actual storage data
+            const classes = [
+                {
+                    id: 1,
+                    name: 'Yoga',
+                    trainer: 'Sarah',
+                    day: 'Senin',
+                    time: '07:00 - 08:00',
+                    enrolled: 15,
+                    capacity: 20
+                },
+                {
+                    id: 2,
+                    name: 'Body Combat',
+                    trainer: 'Andi',
+                    day: 'Senin',
+                    time: '18:00 - 19:00',
+                    enrolled: 22,
+                    capacity: 25
+                },
+                {
+                    id: 3,
+                    name: 'Zumba',
+                    trainer: 'Rina',
+                    day: 'Rabu',
+                    time: '19:00 - 20:00',
+                    enrolled: 28,
+                    capacity: 30
+                }
+            ];
+
+            renderClasses(classes);
+        }
+
+        function renderClasses(classes) {
+            const grid = document.getElementById('classGrid');
+
+            if (classes.length === 0) {
+                grid.innerHTML = '<p style="color: #64748b; text-align: center;">Belum ada kelas terjadwal</p>';
+                return;
+            }
+
+            const html = classes.map(c => {
+                const percentage = (c.enrolled / c.capacity) * 100;
+                return `
+                    <div class="class-card">
+                        <div class="class-header">
+                            <h3 class="class-title">${c.name}</h3>
+                            <div class="class-icon">💪</div>
+                        </div>
+                        
+                        <div class="class-info">
+                            <div class="class-info-item">
+                                <span class="class-info-icon">👤</span>
+                                <span>Trainer: ${c.trainer}</span>
+                            </div>
+                            <div class="class-info-item">
+                                <span class="class-info-icon">🕐</span>
+                                <span>${c.day}, ${c.time}</span>
+                            </div>
+                            <div class="class-info-item">
+                                <span class="class-info-icon">📊</span>
+                                <span>Kapasitas: ${c.enrolled}/${c.capacity} peserta</span>
+                            </div>
+                        </div>
+
+                        <div class="capacity-section">
+                            <div class="progress-bar-container">
+                                <div class="progress-bar-fill" style="width: ${percentage}%"></div>
+                            </div>
+                        </div>
+
+                        <button class="btn-detail" onclick="viewClassDetail(${c.id})">
+                            Lihat Detail
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            grid.innerHTML = html;
+        }
+
+        function viewClassDetail(id) {
+            alert('View detail for class ID: ' + id);
+            // Implement detail view
+        }
+
+        function showAddClassModal() {
+            alert('Tambah jadwal kelas - akan dibuat modal form');
+            // Implement add class modal
+        }
+
+
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+
+</html>

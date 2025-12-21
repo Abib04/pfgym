@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Members - FitZone Gym</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="modern-layout.css">
+    <style>
+        /* Mini Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .mini-stat {
+            background: var(--bg-primary);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .mini-stat-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .mini-stat-value {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #1e293b;
+        }
+
+        /* Filter Section */
+        .filter-card {
+            background: var(--bg-primary);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        /* Table */
+        .table-card {
+            background: var(--bg-primary);
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .members-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .members-table thead {
+            background: var(--bg-secondary);
+        }
+
+        .members-table th {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .members-table tbody tr {
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.2s;
+        }
+
+        .members-table tbody tr:hover {
+            background: var(--bg-secondary);
+        }
+
+        .members-table td {
+            padding: 1.25rem 1.5rem;
+            font-size: 0.9375rem;
+            color: var(--text-primary);
+        }
+
+        @media (max-width: 1024px) {
+
+            .stats-grid,
+            .filter-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Modern Header -->
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <div class="modern-header">
+        <div class="modern-header-content">
+            <div class="brand-section">
+                <div
+                    style="display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; background: transparent !important;">
+                    <img src="assets/LOGO%20PF%20GYM.png" alt="FitZone Gym"
+                        style="height: 45px; width: auto; object-fit: contain;">
+                </div>
+            </div>
+            <div class="header-actions">
+
+                <div class="user-info">
+                    <p class="user-name" id="currentUserName">Admin</p>
+                    <p class="user-role">Administrator</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="modern-container">
+        <div class="modern-layout">
+            <!-- Sidebar -->
+            <aside class="modern-sidebar">
+                <nav>
+                    <a href="index.html">
+                        <i class="ph ph-chart-bar sidebar-icon"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="registration.html">
+                        <i class="ph ph-clipboard-text sidebar-icon"></i>
+                        <span>Pendaftaran</span>
+                    </a>
+                    <a href="members.html" class="active">
+                        <i class="ph ph-users sidebar-icon"></i>
+                        <span>Member</span>
+                    </a>
+                    <a href="classes.html">
+                        <i class="ph ph-calendar-check sidebar-icon"></i>
+                        <span>Jadwal Kelas</span>
+                    </a>
+                    <a href="transactions.html">
+                        <i class="ph ph-wallet sidebar-icon"></i>
+                        <span>Transaksi</span>
+                    </a>
+                    <a href="stock.html">
+                        <i class="ph ph-package sidebar-icon"></i>
+                        <span>Stock Barang</span>
+                    </a>
+                    <a href="whatsapp-messages.html">
+                        <i class="ph ph-whatsapp-logo sidebar-icon"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                    <a href="settings.html">
+                        <i class="ph ph-gear sidebar-icon"></i>
+                        <span>Pengaturan</span>
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="modern-main">
+                <!-- Page Header -->
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <h1 style="font-size: 1.75rem; font-weight: 700; color: var(--text-primary); margin: 0;">Daftar
+                        Member</h1>
+                    <button class="btn btn-primary" onclick="showAddMemberModal()">
+                        ➕ Tambah Member
+                    </button>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="mini-stat">
+                        <div class="mini-stat-title">Total Members</div>
+                        <div class="mini-stat-value" id="totalMembers">0</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="mini-stat-title">Active</div>
+                        <div class="mini-stat-value" id="activeMembers">0</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="mini-stat-title">Inactive</div>
+                        <div class="mini-stat-value" id="inactiveMembers">0</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="mini-stat-title">New This Month</div>
+                        <div class="mini-stat-value" id="newThisMonth">0</div>
+                    </div>
+                </div>
+
+                <!-- Filter Card -->
+                <div class="filter-card">
+                    <div class="filter-grid">
+                        <div class="form-group">
+                            <label class="form-label">Search</label>
+                            <input type="text" class="form-input" id="searchInput" placeholder="Nama, kode, telepon..."
+                                onkeyup="filterMembers()">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Status</label>
+                            <select class="form-select" id="statusFilter" onchange="filterMembers()">
+                                <option value="">Semua Status</option>
+                                <option value="active">Aktif</option>
+                                <option value="inactive">Tidak Aktif</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Religion</label>
+                            <select class="form-select" id="religionFilter" onchange="filterMembers()">
+                                <option value="">Semua Agama</option>
+                                <option value="islam">Islam</option>
+                                <option value="christian">Kristen</option>
+                                <option value="catholic">Katolik</option>
+                                <option value="hindu">Hindu</option>
+                                <option value="buddha">Buddha</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Gender</label>
+                            <select class="form-select" id="genderFilter" onchange="filterMembers()">
+                                <option value="">Semua Jenis Kelamin</option>
+                                <option value="male">Laki-laki</option>
+                                <option value="female">Perempuan</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Members Table -->
+                <div class="table-card">
+                    <table class="members-table">
+                        <thead>
+                            <tr>
+                                <th>Kode Member</th>
+                                <th>Nama</th>
+                                <th>Telepon</th>
+                                <th>Jenis Kelamin</th>
+                                <th>Bergabung</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="membersTableBody">
+                            <tr>
+                                <td colspan="7" style="text-align: center; color: #64748b;">Memuat...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Add/Edit Member Modal -->
+    <div id="memberModal" class="modal-overlay hidden" onclick="if(event.target === this) hideMemberModal()">
+        <div class="modal" style="max-width: 800px;">
+            <div class="modal-header">
+                <h2 class="modal-title" id="memberModalTitle">➕ Tambah Member</h2>
+                <button class="modal-close" onclick="hideMemberModal()">&times;</button>
+            </div>
+            <form onsubmit="saveMember(event)">
+                <div class="modal-body">
+                    <input type="hidden" id="memberId">
+                    <div class="grid grid-2 gap-md">
+                        <div class="form-group">
+                            <label class="form-label">Full Name *</label>
+                            <input type="text" class="form-input" id="fullName" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone *</label>
+                            <input type="tel" class="form-input" id="phone" required>
+                        </div>
+                    </div>
+                    <div class="grid grid-2 gap-md">
+                        <div class="form-group">
+                            <label class="form-label">WhatsApp Number *</label>
+                            <input type="tel" class="form-input" id="whatsappNumber" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Gender *</label>
+                            <select class="form-select" id="gender" required>
+                                <option value="male">Laki-laki</option>
+                                <option value="female">Perempuan</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid grid-2 gap-md">
+                        <div class="form-group">
+                            <label class="form-label">Religion *</label>
+                            <select class="form-select" id="religion" required>
+                                <option value="islam">Islam</option>
+                                <option value="christian">Christian</option>
+                                <option value="catholic">Catholic</option>
+                                <option value="hindu">Hindu</option>
+                                <option value="buddha">Buddha</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Joined Date *</label>
+                            <input type="date" class="form-input" id="joinedDate" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Status</label>
+                        <select class="form-select" id="status">
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-ghost" onclick="hideMemberModal()">Batal</button>
+                    <button type="submit" class="btn btn-primary">💾 Simpan Member</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        // Auth.requireAuth(); removed
+
+        let allMembers = [];
+        let filteredMembers = [];
+
+        function init() {
+            const user = Auth.getCurrentUser();
+            document.getElementById('currentUserName').textContent = user.fullName;
+            loadMembers();
+            updateStats();
+            document.getElementById('joinedDate').valueAsDate = new Date();
+        }
+
+        function loadMembers() {
+            allMembers = storage.getAll('members');
+            filteredMembers = [...allMembers];
+            renderMembers();
+        }
+
+        function updateStats() {
+            const totalMembers = allMembers.length;
+            const activeMembers = allMembers.filter(m => m.status === 'active').length;
+            const inactiveMembers = allMembers.filter(m => m.status === 'inactive').length;
+
+            const currentMonth = new Date().getMonth();
+            const currentYear = new Date().getFullYear();
+            const newThisMonth = allMembers.filter(m => {
+                const joinedDate = new Date(m.joinedDate);
+                return joinedDate.getMonth() === currentMonth && joinedDate.getFullYear() === currentYear;
+            }).length;
+
+            document.getElementById('totalMembers').textContent = totalMembers;
+            document.getElementById('activeMembers').textContent = activeMembers;
+            document.getElementById('inactiveMembers').textContent = inactiveMembers;
+            document.getElementById('newThisMonth').textContent = newThisMonth;
+        }
+
+        function filterMembers() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const statusFilter = document.getElementById('statusFilter').value;
+            const religionFilter = document.getElementById('religionFilter').value;
+            const genderFilter = document.getElementById('genderFilter').value;
+
+            filteredMembers = allMembers.filter(m => {
+                const matchSearch = !search ||
+                    m.fullName.toLowerCase().includes(search) ||
+                    m.memberCode.toLowerCase().includes(search) ||
+                    m.phone.includes(search);
+
+                const matchStatus = !statusFilter || m.status === statusFilter;
+                const matchReligion = !religionFilter || m.religion === religionFilter;
+                const matchGender = !genderFilter || m.gender === genderFilter;
+
+                return matchSearch && matchStatus && matchReligion && matchGender;
+            });
+
+            renderMembers();
+        }
+
+        function renderMembers() {
+            const tbody = document.getElementById('membersTableBody');
+
+            if (filteredMembers.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; color: #64748b;">Tidak ada member</td></tr>';
+                return;
+            }
+
+            const html = filteredMembers.map(m => `
+                <tr>
+                    <td style="font-weight: 600; color: #3b82f6;">${m.memberCode}</td>
+                    <td style="font-weight: 600;">${m.fullName}</td>
+                    <td>${m.phone}</td>
+                    <td>${UI.capitalize(m.gender)}</td>
+                    <td>${UI.formatDate(m.joinedDate)}</td>
+                    <td>${UI.getStatusBadge(m.status)}</td>
+                    <td>
+                        <button class="btn btn-sm btn-ghost" onclick="editMember(${m.id})" title="Edit">✏️</button>
+                        <button class="btn btn-sm btn-ghost" onclick="deleteMember(${m.id})" title="Delete">🗑️</button>
+                    </td>
+                </tr>
+            `).join('');
+
+            tbody.innerHTML = html;
+        }
+
+        function showAddMemberModal() {
+            document.getElementById('memberModalTitle').textContent = '➕ Tambah Member';
+            document.getElementById('memberId').value = '';
+            document.getElementById('memberModal').querySelector('form').reset();
+            document.getElementById('joinedDate').valueAsDate = new Date();
+            UI.showModal('memberModal');
+        }
+
+        function editMember(id) {
+            const member = storage.getById('members', id);
+            document.getElementById('memberModalTitle').textContent = '✏️ Edit Member';
+            document.getElementById('memberId').value = member.id;
+            document.getElementById('fullName').value = member.fullName;
+            document.getElementById('phone').value = member.phone;
+            document.getElementById('whatsappNumber').value = member.whatsappNumber;
+            document.getElementById('gender').value = member.gender;
+            document.getElementById('religion').value = member.religion;
+            document.getElementById('joinedDate').value = member.joinedDate;
+            document.getElementById('status').value = member.status;
+            UI.showModal('memberModal');
+        }
+
+        function saveMember(event) {
+            event.preventDefault();
+
+            const memberId = document.getElementById('memberId').value;
+            const memberData = {
+                fullName: document.getElementById('fullName').value,
+                phone: document.getElementById('phone').value,
+                whatsappNumber: document.getElementById('whatsappNumber').value,
+                gender: document.getElementById('gender').value,
+                religion: document.getElementById('religion').value,
+                joinedDate: document.getElementById('joinedDate').value,
+                status: document.getElementById('status').value
+            };
+
+            try {
+                if (memberId) {
+                    storage.update('members', parseInt(memberId), memberData);
+                    UI.showToast('Member berhasil diupdate!', 'success');
+                } else {
+                    memberData.memberCode = generateMemberCode();
+                    storage.create('members', memberData);
+                    UI.showToast('Member berhasil ditambahkan!', 'success');
+                }
+
+                hideMemberModal();
+                loadMembers();
+                updateStats();
+            } catch (error) {
+                UI.showToast('Error: ' + error.message, 'error');
+            }
+        }
+
+        function deleteMember(id) {
+            UI.confirm('Apakah Anda yakin ingin menghapus member ini?', () => {
+                storage.delete('members', id);
+                UI.showToast('Member berhasil dihapus!', 'success');
+                loadMembers();
+                updateStats();
+            });
+        }
+
+        function hideMemberModal() {
+            UI.hideModal('memberModal');
+        }
+
+
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+
+</html>

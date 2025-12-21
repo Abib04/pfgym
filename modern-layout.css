@@ -1,0 +1,207 @@
+/* FIXED LAYOUT SYSTEM - CONSISTENT ACROSS ALL PAGES */
+/* DO NOT MODIFY - Used by all pages for consistency */
+
+/* Reset & Background */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    min-height: 100vh;
+}
+
+/* HEADER - FIXED STRUCTURE */
+.modern-header {
+    background: var(--bg-primary);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 0;
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.modern-header-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* BRAND - FIXED STYLE */
+.brand-section {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.brand-icon {
+    background: none !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+}
+
+.brand-icon svg {
+    width: 2rem;
+    height: 2rem;
+    color: white;
+}
+
+.brand-text h1 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 0;
+    line-height: 1.2;
+}
+
+.brand-text p {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* USER INFO - FIXED STYLE */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.user-info {
+    text-align: right;
+}
+
+.user-info p {
+    margin: 0;
+    line-height: 1.4;
+}
+
+.user-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.user-role {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* CONTAINER - FIXED STRUCTURE */
+.modern-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.modern-layout {
+    display: flex;
+    gap: 1.5rem;
+}
+
+/* SIDEBAR - FIXED WIDTH & STYLE */
+.modern-sidebar {
+    width: 256px;
+    min-width: 256px;
+    background: var(--bg-primary);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-sm);
+    padding: 1rem;
+    height: fit-content;
+    position: sticky;
+    top: calc(80px + 2rem);
+    border: 1px solid var(--border-color);
+}
+
+.modern-sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.modern-sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    transition: all 0.2s;
+}
+
+.modern-sidebar a:hover {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+.modern-sidebar a.active {
+    background: var(--primary-gradient);
+    color: white;
+}
+
+/* Ensure active icon is white inside the active link */
+.modern-sidebar a.active .sidebar-icon {
+    background: none;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: white;
+    color: white;
+}
+
+.modern-sidebar a span:first-child {
+    font-size: 1.125rem;
+}
+
+/* MAIN CONTENT - FIXED WIDTH */
+.modern-main {
+    flex: 1;
+    min-width: 0;
+}
+
+/* RESPONSIVE - FIXED BREAKPOINTS */
+@media (max-width: 1024px) {
+    .modern-layout {
+        flex-direction: column;
+    }
+
+    .modern-sidebar {
+        width: 100%;
+        position: relative;
+        top: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    .modern-container {
+        padding: 1rem;
+    }
+
+    .modern-header-content {
+        padding: 0 1rem;
+    }
+
+    .brand-text h1 {
+        font-size: 1.25rem;
+    }
+
+    .brand-text p {
+        display: none;
+    }
+}
+
+/* End of Modern Layout CSS */

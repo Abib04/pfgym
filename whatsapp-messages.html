@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Messages - FitZone Gym</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="modern-layout.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+        }
+
+        .modern-header {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 1rem 0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .modern-header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-section {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+
+
+        .brand-text h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0;
+        }
+
+        .brand-text p {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin: 0;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-info p {
+            margin: 0;
+        }
+
+        .user-name {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .user-role {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        .modern-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .modern-layout {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .modern-sidebar {
+            width: 220px;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            padding: 1rem;
+            height: fit-content;
+            position: sticky;
+            top: 2rem;
+        }
+
+        .modern-sidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .modern-sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            color: #475569;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9375rem;
+            transition: all 0.2s;
+        }
+
+        .modern-sidebar a:hover {
+            background: #f1f5f9;
+        }
+
+        .modern-sidebar a.active {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .modern-main {
+            flex: 1;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .mini-stat {
+            background: var(--bg-primary);
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .mini-stat-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .mini-stat-value {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        /* Message Table */
+        .message-card {
+            background: var(--bg-primary);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .message-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .message-table thead {
+            background: var(--bg-secondary);
+        }
+
+        .message-table th {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+        }
+
+        .message-table tbody tr {
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.2s;
+        }
+
+        .message-table tbody tr:hover {
+            background: var(--bg-secondary);
+        }
+
+        .message-table td {
+            padding: 1rem;
+            font-size: 0.875rem;
+            color: #1e293b;
+        }
+
+        @media (max-width: 1024px) {
+            .modern-layout {
+                flex-direction: column;
+            }
+
+            .modern-sidebar {
+                width: 100%;
+                position: relative;
+                top: 0;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Modern Header -->
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <div class="modern-header">
+        <div class="modern-header-content">
+            <div class="brand-section">
+                <div
+                    style="display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; background: transparent !important;">
+                    <img src="assets/LOGO%20PF%20GYM.png" alt="FitZone Gym"
+                        style="height: 45px; width: auto; object-fit: contain;">
+                </div>
+            </div>
+            <div class="header-actions">
+
+                <div class="user-info">
+                    <p class="user-name" id="currentUserName">Admin</p>
+                    <p class="user-role">admin</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="modern-container">
+        <div class="modern-layout">
+            <!-- Sidebar -->
+            <aside class="modern-sidebar">
+                <nav>
+                    <a href="index.html">
+                        <i class="ph ph-chart-bar sidebar-icon"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="registration.html">
+                        <i class="ph ph-clipboard-text sidebar-icon"></i>
+                        <span>Pendaftaran</span>
+                    </a>
+                    <a href="members.html">
+                        <i class="ph ph-users sidebar-icon"></i>
+                        <span>Member</span>
+                    </a>
+                    <a href="classes.html">
+                        <i class="ph ph-calendar-check sidebar-icon"></i>
+                        <span>Jadwal Kelas</span>
+                    </a>
+                    <a href="transactions.html">
+                        <i class="ph ph-wallet sidebar-icon"></i>
+                        <span>Transaksi</span>
+                    </a>
+                    <a href="stock.html">
+                        <i class="ph ph-package sidebar-icon"></i>
+                        <span>Stock Barang</span>
+                    </a>
+                    <a href="whatsapp-messages.html" class="active">
+                        <i class="ph ph-whatsapp-logo sidebar-icon"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                    <a href="settings.html">
+                        <i class="ph ph-gear sidebar-icon"></i>
+                        <span>Pengaturan</span>
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="modern-main">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">WhatsApp Messages</h1>
+                        <p style="color: #64748b; margin: 0;">Kelola pesan WhatsApp dan ucapan hari besar</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" onclick="showSendMessageModal()">✉️ Send Message</button>
+                        <button class="btn btn-accent" onclick="showBulkMessageModal()">📤 Send Bulk</button>
+                        <button class="btn btn-secondary" onclick="sendTodayHolidayGreetings()">🎉 Holiday
+                            Greetings</button>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats-grid">
+                    <div class="mini-stat">
+                        <div class="mini-stat-title">Total Messages</div>
+                        <div class="mini-stat-value" id="totalMessages">0</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="mini-stat-title">Sent</div>
+                        <div class="mini-stat-value" id="sentMessages">0</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="mini-stat-title">Scheduled</div>
+                        <div class="mini-stat-value" id="scheduledMessages">0</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="mini-stat-title">Failed</div>
+                        <div class="mini-stat-value" id="failedMessages">0</div>
+                    </div>
+                </div>
+
+                <!-- Messages Table -->
+                <div class="message-card">
+                    <h3 style="margin: 0 0 1.5rem 0; font-size: 1.125rem; font-weight: 600;">Message History</h3>
+                    <div style="overflow-x: auto;">
+                        <table class="message-table">
+                            <thead>
+                                <tr>
+                                    <th>Date/Time</th>
+                                    <th>Phone Number</th>
+                                    <th>Member</th>
+                                    <th>Type</th>
+                                    <th>Message</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="messagesTableBody">
+                                <tr>
+                                    <td colspan="7" style="text-align: center; color: #64748b;">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Send Message Modal -->
+    <div id="sendMessageModal" class="modal-overlay hidden" onclick="if(event.target === this) hideSendMessageModal()">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">✉️ Send WhatsApp Message</h2>
+                <button class="modal-close" onclick="hideSendMessageModal()">&times;</button>
+            </div>
+            <form onsubmit="sendSingleMessage(event)">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label">Select Member</label>
+                        <select class="form-select" id="sendMemberId" onchange="updatePhoneNumber()" required>
+                            <option value="">-- Select Member --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone Number</label>
+                        <input type="text" class="form-input" id="sendPhoneNumber" placeholder="628123456789" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Message Template (Optional)</label>
+                        <select class="form-select" id="messageTemplate" onchange="loadTemplate()">
+                            <option value="">-- Select Template --</option>
+                            <option value="welcome">Welcome Message</option>
+                            <option value="expiryReminder">Expiry Reminder</option>
+                            <option value="birthday">Birthday Greeting</option>
+                            <option value="classReminder">Class Reminder</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-textarea" id="sendMessage" rows="6"
+                            placeholder="Type your message here..." required></textarea>
+                        <small class="text-secondary">Character count: <span id="charCount">0</span></small>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-ghost" onclick="hideSendMessageModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">📤 Send Message</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bulk Message Modal -->
+    <div id="bulkMessageModal" class="modal-overlay hidden" onclick="if(event.target === this) hideBulkMessageModal()">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">📤 Send Bulk Messages</h2>
+                <button class="modal-close" onclick="hideBulkMessageModal()">&times;</button>
+            </div>
+            <form onsubmit="sendBulkMessages(event)">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label">Filter Members</label>
+                        <select class="form-select" id="bulkFilter" onchange="updateBulkPreview()">
+                            <option value="all">All Active Members</option>
+                            <option value="islam">Muslim Members</option>
+                            <option value="christian">Christian Members</option>
+                            <option value="hindu">Hindu Members</option>
+                            <option value="buddha">Buddha Members</option>
+                            <option value="expiring">Expiring Memberships (30 days)</option>
+                        </select>
+                    </div>
+                    <div class="alert alert-info">
+                        <strong>Recipients:</strong> <span id="recipientCount">0</span> members
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-textarea" id="bulkMessage" rows="6"
+                            placeholder="Type your message here..." required></textarea>
+                        <small class="text-secondary">Use {name} for member name placeholder</small>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-ghost" onclick="hideBulkMessageModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">📤 Send to All</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/whatsapp-service.js"></script>
+    <script src="js/holiday-service.js"></script>
+    <script src="js/notification-service.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        // Auth.requireAuth(); removed
+
+        let allMessages = [];
+        let filteredMessages = [];
+
+        function init() {
+            const user = Auth.getCurrentUser();
+            document.getElementById('currentUserName').textContent = user.fullName;
+
+            loadStatistics();
+            loadMessages();
+            loadMemberDropdown();
+        }
+
+        function loadStatistics() {
+            const stats = whatsappService.getStatistics();
+            document.getElementById('totalMessages').textContent = stats.total;
+            document.getElementById('sentMessages').textContent = stats.sent;
+            document.getElementById('scheduledMessages').textContent = stats.scheduled;
+            document.getElementById('failedMessages').textContent = stats.failed;
+        }
+
+        function loadMessages() {
+            allMessages = whatsappService.getMessageHistory(null, 100);
+            filteredMessages = [...allMessages];
+            renderMessages();
+        }
+
+        function renderMessages() {
+            const tbody = document.getElementById('messagesTableBody');
+
+            if (filteredMessages.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; color: #64748b;">Tidak ada pesan</td></tr>';
+                return;
+            }
+
+            const html = filteredMessages.map(msg => {
+                const member = msg.memberId ? storage.getById('members', msg.memberId) : null;
+                const memberName = member ? member.fullName : '-';
+                const dateTime = msg.sentTime || msg.scheduledTime || msg.createdAt;
+
+                return `
+                    <tr>
+                        <td>${UI.formatDateTime(dateTime)}</td>
+                        <td>${msg.phoneNumber}</td>
+                        <td>${memberName}</td>
+                        <td><span class="badge badge-info">${UI.capitalize(msg.messageType)}</span></td>
+                        <td>${UI.truncate(msg.message, 50)}</td>
+                        <td>${UI.getStatusBadge(msg.status)}</td>
+                        <td>
+                            <button class="btn btn-sm btn-ghost" onclick="viewMessage(${msg.id})" title="View">👁️</button>
+                            ${msg.status === 'failed' ? `<button class="btn btn-sm btn-warning" onclick="retryMessage(${msg.id})" title="Retry">🔄</button>` : ''}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            tbody.innerHTML = html;
+        }
+
+        function loadMemberDropdown() {
+            const members = storage.getAll('members').filter(m => m.status === 'active');
+            const select = document.getElementById('sendMemberId');
+
+            const options = members.map(m =>
+                `<option value="${m.id}">${m.fullName} (${m.memberCode}) - ${m.whatsappNumber}</option>`
+            ).join('');
+
+            select.innerHTML = '<option value="">-- Select Member --</option>' + options;
+        }
+
+        function updatePhoneNumber() {
+            const memberId = document.getElementById('sendMemberId').value;
+            if (memberId) {
+                const member = storage.getById('members', parseInt(memberId));
+                document.getElementById('sendPhoneNumber').value = member.whatsappNumber;
+            }
+        }
+
+        function loadTemplate() {
+            const template = document.getElementById('messageTemplate').value;
+            const memberId = document.getElementById('sendMemberId').value;
+
+            if (!template) return;
+
+            const member = memberId ? storage.getById('members', parseInt(memberId)) : null;
+            const settings = storage.getAllData().settings;
+
+            let message = '';
+
+            if (member) {
+                const data = {
+                    name: member.fullName,
+                    memberCode: member.memberCode,
+                    gymName: settings.gymName
+                };
+
+                message = whatsappService.getTemplate(template, data);
+            }
+
+            document.getElementById('sendMessage').value = message;
+            updateCharCount();
+        }
+
+        function updateCharCount() {
+            const message = document.getElementById('sendMessage').value;
+            document.getElementById('charCount').textContent = message.length;
+        }
+
+        document.getElementById('sendMessage').addEventListener('input', updateCharCount);
+
+        async function sendSingleMessage(event) {
+            event.preventDefault();
+
+            const memberId = document.getElementById('sendMemberId').value;
+            const phoneNumber = document.getElementById('sendPhoneNumber').value;
+            const message = document.getElementById('sendMessage').value;
+
+            const result = await whatsappService.sendMessage(
+                phoneNumber,
+                message,
+                memberId ? parseInt(memberId) : null
+            );
+
+            if (result.success) {
+                UI.showToast('Message sent successfully!', 'success');
+                hideSendMessageModal();
+                loadStatistics();
+                loadMessages();
+            } else {
+                UI.showToast('Failed to send message: ' + result.error, 'error');
+            }
+        }
+
+        async function sendBulkMessages(event) {
+            event.preventDefault();
+
+            const filter = document.getElementById('bulkFilter').value;
+            const messageTemplate = document.getElementById('bulkMessage').value;
+
+            let members = storage.getAll('members').filter(m => m.status === 'active' && m.whatsappNumber);
+
+            // Apply filter
+            if (filter !== 'all') {
+                if (filter === 'expiring') {
+                    const subscriptions = storage.getAll('subscriptions');
+                    const today = new Date();
+                    const thirtyDaysLater = new Date(today);
+                    thirtyDaysLater.setDate(thirtyDaysLater.getDate() + 30);
+
+                    const expiringIds = subscriptions.filter(s => {
+                        const endDate = new Date(s.endDate);
+                        return s.status === 'active' && endDate >= today && endDate <= thirtyDaysLater;
+                    }).map(s => s.memberId);
+
+                    members = members.filter(m => expiringIds.includes(m.id));
+                } else {
+                    members = members.filter(m => m.religion === filter);
+                }
+            }
+
+            const settings = storage.getAllData().settings;
+            const recipients = members.map(m => ({
+                memberId: m.id,
+                phoneNumber: m.whatsappNumber,
+                message: messageTemplate.replace('{name}', m.fullName).replace('{gymName}', settings.gymName)
+            }));
+
+            UI.showToast('Sending messages... Please wait.', 'info');
+            hideBulkMessageModal();
+
+            const results = await whatsappService.sendBulkMessages(recipients);
+            const successCount = results.filter(r => r.success).length;
+
+            UI.showToast(`Sent ${successCount}/${results.length} messages successfully!`, 'success');
+            loadStatistics();
+            loadMessages();
+        }
+
+        async function sendTodayHolidayGreetings() {
+            UI.confirm('Send holiday greetings to all relevant members?', async () => {
+                UI.showToast('Processing holiday greetings...', 'info');
+                const result = await holidayService.autoSendTodayGreetings();
+
+                if (result.success) {
+                    UI.showToast(`${result.message}. Sent ${result.totalSent || 0} messages.`, 'success');
+                    loadStatistics();
+                    loadMessages();
+                } else {
+                    UI.showToast(result.message, 'info');
+                }
+            });
+        }
+
+        function updateBulkPreview() {
+            const filter = document.getElementById('bulkFilter').value;
+            let members = storage.getAll('members').filter(m => m.status === 'active' && m.whatsappNumber);
+
+            if (filter !== 'all') {
+                if (filter === 'expiring') {
+                    const subscriptions = storage.getAll('subscriptions');
+                    const today = new Date();
+                    const thirtyDaysLater = new Date(today);
+                    thirtyDaysLater.setDate(thirtyDaysLater.getDate() + 30);
+
+                    const expiringIds = subscriptions.filter(s => {
+                        const endDate = new Date(s.endDate);
+                        return s.status === 'active' && endDate >= today && endDate <= thirtyDaysLater;
+                    }).map(s => s.memberId);
+
+                    members = members.filter(m => expiringIds.includes(m.id));
+                } else {
+                    members = members.filter(m => m.religion === filter);
+                }
+            }
+
+            document.getElementById('recipientCount').textContent = members.length;
+        }
+
+        function viewMessage(id) {
+            const message = storage.getById('whatsappMessages', id);
+            alert(`Message Details:\n\nPhone: ${message.phoneNumber}\nType: ${message.messageType}\nStatus: ${message.status}\n\nMessage:\n${message.message}`);
+        }
+
+        async function retryMessage(id) {
+            const message = storage.getById('whatsappMessages', id);
+            const result = await whatsappService.sendMessage(message.phoneNumber, message.message, message.memberId);
+
+            if (result.success) {
+                UI.showToast('Message resent successfully!', 'success');
+                loadMessages();
+                loadStatistics();
+            } else {
+                UI.showToast('Failed to resend message', 'error');
+            }
+        }
+
+        function showSendMessageModal() {
+            UI.showModal('sendMessageModal');
+        }
+
+        function hideSendMessageModal() {
+            UI.hideModal('sendMessageModal');
+            document.getElementById('sendMemberId').value = '';
+            document.getElementById('sendPhoneNumber').value = '';
+            document.getElementById('sendMessage').value = '';
+            document.getElementById('messageTemplate').value = '';
+        }
+
+        function showBulkMessageModal() {
+            updateBulkPreview();
+            UI.showModal('bulkMessageModal');
+        }
+
+        function hideBulkMessageModal() {
+            UI.hideModal('bulkMessageModal');
+            document.getElementById('bulkMessage').value = '';
+        }
+
+
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+
+</html>
