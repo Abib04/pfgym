@@ -104,6 +104,9 @@
     <div class="modern-header">
         <div class="modern-header-content">
             <div class="brand-section">
+                <button class="nav-toggle">
+                    <i class="ph ph-list"></i>
+                </button>
                 <div
                     style="display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; background: transparent !important;">
                     <img src="assets/LOGO%20PF%20GYM.png" alt="FitZone Gym"
@@ -121,6 +124,7 @@
     </div>
 
     <!-- Main Content -->
+    <div class="sidebar-overlay"></div>
     <div class="modern-container">
         <div class="modern-layout">
             <!-- Sidebar -->
@@ -203,18 +207,6 @@
     <!-- Scripts -->
     <script src="js/storage.js"></script>
     <script src="js/app.js"></script>
-
-
-    const user = Auth.getCurrentUser();
-    document.getElementById('currentUserName').textContent = user.fullName;
-
-    // Update stats
-    updateDashboardStats();
-
-    // Start real-time clock
-    updateClock();
-    setInterval(updateClock, 1000);
-    }
 
     function updateClock() {
     const now = new Date();

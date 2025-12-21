@@ -115,6 +115,9 @@
     <div class="modern-header">
         <div class="modern-header-content">
             <div class="brand-section">
+                <button class="nav-toggle">
+                    <i class="ph ph-list"></i>
+                </button>
                 <div
                     style="display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; background: transparent !important;">
                     <img src="assets/LOGO%20PF%20GYM.png" alt="FitZone Gym"
@@ -132,6 +135,7 @@
     </div>
 
     <!-- Main Content -->
+    <div class="sidebar-overlay"></div>
     <div class="modern-container">
         <div class="modern-layout">
             <!-- Sidebar -->
@@ -243,24 +247,24 @@
 
                 <!-- Members Table -->
                 <div class="table-card">
-                    <table class="members-table">
-                        <thead>
-                            <tr>
-                                <th>Kode Member</th>
-                                <th>Nama</th>
-                                <th>Telepon</th>
-                                <th>Jenis Kelamin</th>
-                                <th>Bergabung</th>
-                                <th>Status</th>
-                                <th>Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody id="membersTableBody">
-                            <tr>
-                                <td colspan="7" style="text-align: center; color: #64748b;">Memuat...</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                    <div class="table-responsive">
+                        <table class="members-table">
+                            <thead>
+                                <tr>
+                                    <th>Kode</th>
+                                    <th>Nama Member</th>
+                                    <th>Telepon</th>
+                                    <th>Gender</th>
+                                    <th>Tanggal Join</th>
+                                    <th>Status</th>
+                                    <th style="width: 100px;">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="membersTableBody">
+                                <!-- Data will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </main>
         </div>
@@ -367,6 +371,7 @@
         function init() {
             const user = Auth.getCurrentUser();
             document.getElementById('currentUserName').textContent = user.fullName;
+            UI.initSidebar();
             loadMembers();
             updateStats();
             document.getElementById('joinedDate').valueAsDate = new Date();

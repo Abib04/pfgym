@@ -64,6 +64,39 @@ const UI = {
         }
     },
 
+    // Sidebar Toggle Logic
+    toggleSidebar() {
+        const sidebar = document.querySelector('.modern-sidebar');
+        const overlay = document.querySelector('.sidebar-overlay');
+        if (sidebar && overlay) {
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+    },
+
+    initSidebar() {
+        const toggleBtn = document.querySelector('.nav-toggle');
+        const overlay = document.querySelector('.sidebar-overlay');
+
+        if (toggleBtn) {
+            toggleBtn.onclick = () => this.toggleSidebar();
+        }
+
+        if (overlay) {
+            overlay.onclick = () => this.toggleSidebar();
+        }
+
+        // Close sidebar on navigation (link click) for mobile
+        const navLinks = document.querySelectorAll('.modern-sidebar a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 1024) {
+                    this.toggleSidebar();
+                }
+            });
+        });
+    },
+
     // Show toast notification
     showToast(message, type = 'info', duration = 3000) {
         const toast = document.createElement('div');

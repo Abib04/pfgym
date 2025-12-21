@@ -174,15 +174,63 @@ body {
 }
 
 /* RESPONSIVE - FIXED BREAKPOINTS */
+.nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    cursor: pointer;
+    padding: 0.5rem;
+}
+
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 998;
+}
+
 @media (max-width: 1024px) {
+    .nav-toggle {
+        display: block;
+    }
+
     .modern-layout {
-        flex-direction: column;
+        position: relative;
     }
 
     .modern-sidebar {
-        width: 100%;
-        position: relative;
+        position: fixed;
+        left: 0;
         top: 0;
+        bottom: 0;
+        height: 100vh;
+        z-index: 999;
+        transform: translateX(-100%);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        border-radius: 0 1rem 1rem 0;
+        width: 280px;
+        min-width: 280px;
+        box-shadow: var(--shadow-xl);
+    }
+
+    .modern-sidebar.active {
+        transform: translateX(0);
+    }
+
+    .sidebar-overlay.active {
+        display: block;
+    }
+
+    .modern-main {
+        width: 100%;
+        padding-top: 0;
     }
 }
 
@@ -202,6 +250,26 @@ body {
     .brand-text p {
         display: none;
     }
+
+    /* Compact User Info on Mobile */
+    .user-info {
+        display: none;
+    }
+}
+
+/* Horizontal Table Scroll Wrapper */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 1rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Ensure tables inside don't collapse */
+.table-responsive table {
+    min-width: 600px;
 }
 
 /* End of Modern Layout CSS */

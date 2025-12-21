@@ -304,6 +304,9 @@
     <div class="modern-header">
         <div class="modern-header-content">
             <div class="brand-section">
+                <button class="nav-toggle">
+                    <i class="ph ph-list"></i>
+                </button>
                 <div
                     style="display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; background: transparent !important;">
                     <img src="assets/LOGO%20PF%20GYM.png" alt="FitZone Gym"
@@ -321,6 +324,7 @@
     </div>
 
     <!-- Main Content -->
+    <div class="sidebar-overlay"></div>
     <div class="modern-container">
         <div class="modern-layout">
             <!-- Sidebar -->
@@ -392,6 +396,7 @@
         function init() {
             const user = Auth.getCurrentUser();
             document.getElementById('currentUserName').textContent = user.fullName;
+            UI.initSidebar();
             loadClasses();
         }
 
